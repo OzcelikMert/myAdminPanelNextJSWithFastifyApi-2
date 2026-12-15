@@ -1,19 +1,30 @@
-/** @type {import('next').NextConfig} */
-const nextConfig = {
+import { NextConfig } from 'next';
+
+const isPrivateHost = (host: string) =>
+  !!host &&
+  (host === 'localhost' ||
+    host.endsWith('.local') ||
+    /^127\./.test(host) ||
+    /^10\./.test(host) ||
+    /^192\.168\./.test(host) ||
+    /^172\.(1[6-9]|2\d|3[01])\./.test(host) ||
+    host === '::1');
+
+const nextConfig: NextConfig = {
   env: {
     WEBSITE_PROTOCOL: process.env.WEBSITE_PROTOCOL,
     WEBSITE_HOST: process.env.WEBSITE_HOST,
-    WEBSITE_PORT: process.env.WEBSITE_PORT ?? undefined,
+    WEBSITE_PORT: process.env.WEBSITE_PORT ?? "",
     API_PROTOCOL: process.env.API_PROTOCOL,
     API_WEBSOCKET_PROTOCOL: process.env.API_WEBSOCKET_PROTOCOL,
     API_HOST: process.env.API_HOST,
-    API_PORT: process.env.API_PORT ?? undefined,
+    API_PORT: process.env.API_PORT ?? "",
     UPLOAD_FILE_SIZE: process.env.UPLOAD_FILE_SIZE,
     runType: process.env.runType,
   },
   reactStrictMode: false,
-  swcMinify: true,
   images: {
+    dangerouslyAllowLocalIP: isPrivateHost(process.env.API_HOST),
     //unoptimized: true,
     remotePatterns: [
       {
@@ -22,6 +33,13 @@ const nextConfig = {
         ...(process.env.API_PORT ? { port: process.env.API_PORT } : {}),
         pathname: '/uploads/**',
       },
+    ],
+  },
+  sassOptions: {
+    loadPaths: [
+      'node_modules',
+      './node_modules/bootstrap/scss',
+      './src/assets/styles',
     ],
   },
   async rewrites() {
@@ -86,4 +104,4 @@ const nextConfig = {
   },
 };
 
-module.exports = nextConfig;
+export default nextConfig;

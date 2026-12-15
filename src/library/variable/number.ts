@@ -1,24 +1,27 @@
-declare global {
-  interface Number {
-    isInt(): boolean;
-    isFloat(): boolean;
-    getPercent(min: number, max: number): number;
+const isFiniteNumber = (value: unknown): value is number =>
+  typeof value === "number" && Number.isFinite(value);
+
+const isInt = (value: number): boolean =>
+  isFiniteNumber(value) && Number.isInteger(value);
+
+const isFloat = (value: number): boolean =>
+  isFiniteNumber(value) && !Number.isInteger(value);
+
+const getPercent = (value: number, min: number, max: number): number => {
+  if (!isFiniteNumber(value) || !isFiniteNumber(min) || !isFiniteNumber(max)) {
+    return 0;
   }
-}
 
-Number.prototype.isInt = function () {
-  if (typeof this !== 'number') return false;
-  const n: number = this;
-  return Number(n) === n && n % 1 === 0;
-};
-Number.prototype.isFloat = function () {
-  if (typeof this !== 'number') return false;
-  const n = this;
-  return Number(n) === n && n % 1 !== 0;
-};
-Number.prototype.getPercent = function (min, max) {
-  if (typeof this !== 'number') return 0;
-  return (100 * (this - min)) / (max - min);
+  const span = max - min;
+  if (span === 0) {
+    return 0;
+  }
+
+  return (100 * (value - min)) / span;
 };
 
-export default {};
+export const NumberLibrary = {
+  isInt,
+  isFloat,
+  getPercent,
+};

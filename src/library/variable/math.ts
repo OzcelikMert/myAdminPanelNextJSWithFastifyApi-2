@@ -1,15 +1,18 @@
-declare global {
-  interface Math {
-    randomCustom(min: number, max: number): number;
-    range(value: number, min: number, max: number, equal: boolean): boolean;
-  }
-}
-
-Math.randomCustom = function (min, max) {
-  return Math.floor(Math.random() * (max - min + 1) + min);
-};
-Math.range = function (value, min, max, equal = false) {
-  return equal ? value >= min && value <= max : value > min && value < max;
+const randomCustom = (min: number, max: number): number => {
+  const low = Math.ceil(Math.min(min, max));
+  const high = Math.floor(Math.max(min, max));
+  return Math.floor(Math.random() * (high - low + 1)) + low;
 };
 
-export default {};
+const range = (
+  value: number,
+  min: number,
+  max: number,
+  equal = false
+): boolean =>
+  equal ? value >= min && value <= max : value > min && value < max;
+
+export const MathLibrary = {
+  randomCustom,
+  range,
+};

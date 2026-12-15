@@ -1,139 +1,159 @@
-declare global {
-  interface Array<T> {
-    indexOfKey(key: string, value: any): number;
-    findSingle(key: string, value: any): (T & { _index: number }) | undefined;
-    findMulti(
-      key: string,
-      value: any | any[],
-      isEquals?: boolean
-    ): (T & { _index: number })[];
-    orderBy(key: string | '', sort_type: `asc` | `desc`): this;
-    serializeObject(): object;
-    remove(index: number, deleteCount?: number): void;
-  }
-}
+type ISortDirection = "asc" | "desc";
 
-function convertQueryData(data: any): string {
-  return JSON.stringify({
-    d: typeof data === 'number' ? data.toString() : data,
+type ISerializableEntry = {
+  name: string;
+  value: unknown;
+};
+
+const convertQueryData = (data: unknown): string =>
+  JSON.stringify({
+    d: typeof data === "number" ? data.toString() : data,
   });
-}
 
-Array.prototype.indexOfKey = function (key, value) {
-  let findIndex = -1;
-  let index = 0;
-  if (typeof value !== 'undefined') {
-    for (const item of this) {
-      let _data: any = item;
-
-      if (key.length > 0) {
-        for (const name of key.split('.')) {
-          if (typeof _data !== 'undefined') {
-            _data = _data[name];
-          }
-        }
-      }
-
-      if (convertQueryData(_data) == convertQueryData(value)) {
-        findIndex = index;
-        break;
-      }
-      index++;
-    }
+const getByPath = (source: unknown, path: string): unknown => {
+  if (!path) {
+    return source;
   }
-  return findIndex;
+
+  let current: unknown = source;
+  for (const segment of path.split(".")) {
+    if (
+      current === null ||
+      (typeof current !== "object" && typeof current !== "function")
+    ) {
+      return undefined;
+    }
+    current = (current as Record<string, unknown>)[segment];
+  }
+
+  return current;
 };
-Array.prototype.findSingle = function (key, value) {
-  let foundItem = null;
-  let index = 0;
-  if (typeof value !== 'undefined') {
-    for (const item of this) {
-      let _data: any = item;
 
-      if (key.length > 0) {
-        for (const name of key.split('.')) {
-          if (typeof _data !== 'undefined') {
-            _data = _data[name];
-          }
-        }
-      }
+const indexOfKey = <T>(
+  array: readonly T[],
+  key: string,
+  value: unknown
+): number => {
+  if (typeof value === "undefined") {
+    return -1;
+  }
 
-      if (convertQueryData(_data) == convertQueryData(value)) {
-        foundItem = { ...item, _index: index };
-        break;
-      }
-      index++;
+  const target = convertQueryData(value);
+
+  for (let i = 0; i < array.length; i++) {
+    const resolved = getByPath(array[i], key);
+    if (convertQueryData(resolved) === target) {
+      return i;
     }
   }
 
-  return foundItem;
+  return -1;
 };
-Array.prototype.findMulti = function (key, value, isEquals = true) {
-  const foundItems = [];
-  let index = 0;
-  if (typeof value !== 'undefined') {
-    for (const item of this) {
-      let _data: any = item;
 
-      if (key.length > 0) {
-        for (const name of key.split('.')) {
-          if (typeof _data !== 'undefined') {
-            _data = _data[name];
-          }
-        }
-      }
+const findSingle = <T>(
+  array: readonly T[],
+  key: string,
+  value: unknown
+): T | undefined => {
+  if (typeof value === "undefined") {
+    return undefined;
+  }
 
-      let query = false;
+  const target = convertQueryData(value);
 
-      if (Array.isArray(value)) {
-        query = value.some(
-          (v) => convertQueryData(v) == convertQueryData(_data)
-        );
-      } else {
-        query = convertQueryData(_data) == convertQueryData(value);
-      }
-
-      if (query == isEquals) {
-        foundItems.push({ ...item, _index: index });
-      }
-
-      index++;
+  for (const item of array) {
+    const resolved = getByPath(item, key);
+    if (convertQueryData(resolved) === target) {
+      return item;
     }
   }
 
-  return foundItems;
+  return undefined;
 };
-Array.prototype.orderBy = function (key, sort_type) {
-  return this.sort(function (a, b) {
-    if (key !== '' && (!a.hasOwnProperty(key) || !b.hasOwnProperty(key))) {
-      // property doesn't exist on either object
+
+const findMulti = <T>(
+  array: readonly T[],
+  key: string,
+  value: unknown,
+  isMatch = true
+): T[] => {
+  if (typeof value === "undefined") {
+    return [];
+  }
+
+  const values = Array.isArray(value) ? value : [value];
+  const encodedTargets = new Set(values.map((v) => convertQueryData(v)));
+
+  return array.filter((item) => {
+    const resolved = getByPath(item, key);
+    const matches = encodedTargets.has(convertQueryData(resolved));
+    return matches === isMatch;
+  });
+};
+
+const orderBy = <T>(
+  array: readonly T[],
+  key: string,
+  sortType: ISortDirection = "asc"
+): T[] => {
+  const direction = sortType === "desc" ? -1 : 1;
+
+  return [...array].sort((a, b) => {
+    const rawA = key ? getByPath(a, key) : a;
+    const rawB = key ? getByPath(b, key) : b;
+
+    if (rawA === rawB) {
       return 0;
     }
-
-    const keyA = key != '' ? a[key] : a;
-    const keyB = key != '' ? b[key] : b;
-
-    const varA = typeof keyA === 'string' ? keyA.toUpperCase() : keyA;
-    const varB = typeof keyB === 'string' ? keyB.toUpperCase() : keyB;
-
-    let comparison = 0;
-    if (varA > varB) {
-      comparison = 1;
-    } else if (varA < varB) {
-      comparison = -1;
+    if (rawA === undefined || rawA === null) {
+      return 1 * direction;
     }
-    return sort_type === 'desc' ? comparison * -1 : comparison;
+    if (rawB === undefined || rawB === null) {
+      return -1 * direction;
+    }
+
+    const valA = typeof rawA === "string" ? rawA.toUpperCase() : rawA;
+    const valB = typeof rawB === "string" ? rawB.toUpperCase() : rawB;
+
+    if (valA > valB) {
+      return 1 * direction;
+    }
+    if (valA < valB) {
+      return -1 * direction;
+    }
+    return 0;
   });
 };
-Array.prototype.serializeObject = function () {
-  const result: any = {};
-  this.forEach((item: { name: string; value: any }) => {
+
+const serializeObject = <T extends ISerializableEntry>(
+  array: readonly T[]
+): Record<string, T["value"]> => {
+  const result: Record<string, T["value"]> = {};
+  for (const item of array) {
     result[item.name] = item.value;
-  });
+  }
   return result;
 };
-Array.prototype.remove = function (index, deleteCount = 1) {
-  this.splice(index, deleteCount);
+
+const remove = <T>(array: T[], index: number, deleteCount = 1): T[] => {
+  if (index < 0 || index >= array.length) {
+    return [];
+  }
+  return array.splice(index, deleteCount);
 };
 
-export default {};
+const includes = <T>(
+  array: readonly T[],
+  searchElement: T,
+  fromIndex?: number
+): boolean => array.includes(searchElement, fromIndex);
+
+export const ArrayLibrary = {
+  indexOfKey,
+  findSingle,
+  findMulti,
+  orderBy,
+  serializeObject,
+  remove,
+  includes,
+};
