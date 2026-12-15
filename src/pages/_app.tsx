@@ -1,14 +1,7 @@
 import type { AppProps } from 'next/app';
-import React from 'react';
 import { LocalStorageUtil } from '@utils/localStorage.util';
 
 import '@styles/global.scss';
-
-import '@library/variable/array';
-import '@library/variable/string';
-import '@library/variable/number';
-import '@library/variable/date';
-import '@library/variable/math';
 
 import ComponentApp from '@components/app';
 

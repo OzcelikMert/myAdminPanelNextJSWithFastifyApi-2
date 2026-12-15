@@ -1,3 +1,4 @@
+import { StringLibrary } from '@library/variable/string';
 import React from 'react';
 import ComponentThemeFormInput from '@components/theme/form/inputs/input';
 import { useAppSelector } from '@redux/hooks';
@@ -53,7 +54,7 @@ const ComponentPagePostTermAddTabGeneral = React.memo(
         </div>
         <div className={`${props.isModal ? 'col-md-12' : 'col-md-7'}`}>
           <ComponentThemeFormInput
-            title={t('shortContent').toCapitalizeCase()}
+            title={StringLibrary.toCapitalizeCase(t('shortContent'))}
             name="contents.shortContent"
             type="textarea"
           />

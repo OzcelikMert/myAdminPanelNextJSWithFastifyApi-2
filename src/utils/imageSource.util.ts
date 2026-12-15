@@ -1,9 +1,10 @@
 import { VariableLibrary } from '@library/variable';
+import { StringLibrary } from '@library/variable/string';
 import { PathUtil } from '@utils/path.util';
 
 const getUploadedImageSrc = (imageName?: string): string => {
   return imageName && !VariableLibrary.isEmpty(imageName)
-    ? imageName.isUrl()
+    ? StringLibrary.isUrl(imageName)
       ? imageName
       : PathUtil.getImageURL(imageName)
     : '/images/empty.png';
@@ -11,7 +12,7 @@ const getUploadedImageSrc = (imageName?: string): string => {
 
 const getUploadedFlagSrc = (imageName?: string): string => {
   return imageName && !VariableLibrary.isEmpty(imageName)
-    ? imageName.isUrl()
+    ? StringLibrary.isUrl(imageName)
       ? imageName
       : PathUtil.getFlagURL(imageName)
     : '/images/empty.png';

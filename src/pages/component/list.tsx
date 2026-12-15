@@ -21,7 +21,7 @@ import { setBreadCrumbState } from '@redux/features/breadCrumbSlice';
 import { setIsPageLoadingState } from '@redux/features/pageSlice';
 import { SortUtil } from '@utils/sort.util';
 import { useDidMount, useEffectAfterDidMount } from '@library/react/hooks';
-import { useToast } from 'hooks/toast';
+import { useToast } from '@hooks/toast';
 import { ArrayLibrary } from '@library/variable/array';
 
 type IPageState = {

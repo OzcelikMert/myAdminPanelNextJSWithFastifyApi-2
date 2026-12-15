@@ -1,9 +1,8 @@
 import React, { useReducer } from "react";
-import JoditEditor from "jodit-react";
-import type { JoditEditorProps, } from "jodit-react";
-import type { IJodit } from "jodit/types/types";
+import JoditEditor, { type JoditEditorProps } from "jodit-react";
+import type { IJodit } from "jodit/esm/types/jodit";
 import ComponentThemeChooseImage from "@components/theme/chooseImage";
-import { Config } from "jodit/types/config";
+import { Config } from "jodit/esm/config";
 import Spinner from "react-bootstrap/Spinner";
 import { ImageSourceUtil } from "@utils/imageSource.util";
 import { useDidMount } from "@library/react/hooks";
@@ -46,13 +45,13 @@ const reducer = (state: IComponentState, action: IAction): IComponentState => {
   }
 };
 
-type IComponentProps = {
+export type IRichTextboxProps = {
   hasAnError?: boolean;
   errorText?: string;
 } & Omit<JoditEditorProps, "config" | "onBlur">;
 
 const ComponentInputRichTextbox = React.memo(
-  React.forwardRef<IJodit, IComponentProps>((props, ref) => {
+  React.forwardRef<IJodit, IRichTextboxProps>((props, ref) => {
     const configRef = React.useRef<Partial<Config>>({
       extraIcons: {
         gallery: `<i class="mdi mdi-folder-multiple-image"></i>`,

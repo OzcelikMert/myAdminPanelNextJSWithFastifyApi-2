@@ -10,9 +10,8 @@ import { setIsPageLoadingState } from '@redux/features/pageSlice';
 import { useDidMount, useEffectAfterDidMount } from '@library/react/hooks';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { UserSchema } from 'schemas/user.schema';
+import { UserSchema } from '@schemas/user.schema';
 import { useToast } from '@hooks/toast';
-import { I18Util } from '@utils/i18.util';
 
 type IPageFormState = {
   password: string;

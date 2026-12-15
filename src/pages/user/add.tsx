@@ -29,7 +29,7 @@ import {
 import { useDidMount, useEffectAfterDidMount } from '@library/react/hooks';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { UserSchema } from 'schemas/user.schema';
+import { UserSchema } from '@schemas/user.schema';
 import ComponentPageUserAddHeader from '@components/pages/user/add/header';
 import ComponentPageUserAddTabGeneral from '@components/pages/user/add/tabGeneral';
 import ComponentPageUserAddTabOptions from '@components/pages/user/add/tabOptions';

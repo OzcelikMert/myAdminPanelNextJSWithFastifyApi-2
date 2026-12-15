@@ -10,7 +10,7 @@ import { useDidMount } from '@library/react/hooks';
 import ComponentToolLockForm from './form';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { AuthSchema } from 'schemas/auth.schema';
+import { AuthSchema } from '@schemas/auth.schema';
 
 type IComponentState = {
   isWrong: boolean;

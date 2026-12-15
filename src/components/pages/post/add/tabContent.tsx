@@ -1,8 +1,11 @@
 import React from 'react';
 import dynamic from 'next/dynamic';
+import type { IRichTextboxFieldProps } from '../../../theme/form/inputs/richTextbox.js';
 
-const ComponentThemeFormInputRichTextbox = dynamic(
-  () => import('@components/theme/form/inputs/richTextbox'),
+const ComponentThemeFormInputRichTextbox = dynamic<IRichTextboxFieldProps>(
+  () => import('../../../theme/form/inputs/richTextbox.js').then((module) => ({
+    default: module.default as unknown as React.ComponentType<IRichTextboxFieldProps>,
+  })),
   { ssr: false }
 );
 

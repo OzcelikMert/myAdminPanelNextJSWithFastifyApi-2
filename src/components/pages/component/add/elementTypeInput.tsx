@@ -6,10 +6,13 @@ import { ElementTypeId } from '@constants/elementTypes';
 import ComponentThemeFormInput from '@components/theme/form/inputs/input';
 import { useAppSelector } from '@redux/hooks';
 import { selectTranslation } from '@redux/features/translationSlice';
+import type { IRichTextboxFieldProps } from '../../../theme/form/inputs/richTextbox.js';
 
-const ComponentThemeFormInputRichTextbox = dynamic(
-  () => import('@components/theme/form/inputs/richTextbox'),
-  { ssr: false }
+const ComponentThemeFormInputRichTextbox = dynamic<IRichTextboxFieldProps>(
+  () => import('../../../theme/form/inputs/richTextbox.js').then((module) => ({
+    default: module.default as unknown as React.ComponentType<IRichTextboxFieldProps>,
+  })),
+  { ssr: false}
 );
 
 const TextArea = React.memo((props: { name: string }) => {

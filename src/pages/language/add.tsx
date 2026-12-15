@@ -23,7 +23,7 @@ import { useDidMount, useEffectAfterDidMount } from '@library/react/hooks';
 import { setIsPageLoadingState } from '@redux/features/pageSlice';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { LanguageSchema } from 'schemas/language.schema';
+import { LanguageSchema } from '@schemas/language.schema';
 import ComponentPageLanguageAddHeader from '@components/pages/language/add/header';
 import ComponentPageLanguageAddTabGeneral from '@components/pages/language/add/tabGeneral';
 import ComponentPageLanguageAddTabOptions from '@components/pages/language/add/tabOptions';

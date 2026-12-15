@@ -1,16 +1,14 @@
-import React from 'react';
-import Image from 'next/image';
+import React from "react";
+import Image from "next/image";
 import ComponentInputSelect, {
   IComponentInputSelectData,
-} from '@components/elements/inputs/select';
-import { PathUtil } from '@utils/path.util';
-import { ILanguageGetResultService } from 'types/services/language.service';
-import { useAppSelector } from '@redux/hooks';
-import { selectTranslation } from '@redux/features/translationSlice';
-import ComponentThemeToolTipMissingLanguages, {
-import { ArrayLibrary } from '@library/variable/array';
-  IAlternate,
-} from '../tooltip/missingLanguages';
+} from "@components/elements/inputs/select";
+import { PathUtil } from "@utils/path.util";
+import { ILanguageGetResultService } from "types/services/language.service";
+import { useAppSelector } from "@redux/hooks";
+import { selectTranslation } from "@redux/features/translationSlice";
+import { ArrayLibrary } from "@library/variable/array";
+import ComponentThemeToolTipMissingLanguages, { IAlternate } from "../tooltip/missingLanguages";
 
 type IComponentItemProps = {
   isSelected?: boolean;
@@ -19,7 +17,7 @@ type IComponentItemProps = {
 
 const Item = (props: IComponentItemProps) => {
   return (
-    <div className={`row p-0 ${props.isSelected ? '' : 'my-2'}`}>
+    <div className={`row p-0 ${props.isSelected ? "" : "my-2"}`}>
       <div className="col-2">
         <ComponentThemeToolTipMissingLanguages
           alternates={props.alternates ?? []}
@@ -49,7 +47,7 @@ type IComponentState = {
 };
 
 const initialState: IComponentState = {
-  selectedLangId: '',
+  selectedLangId: "",
 };
 
 type IComponentProps = {
@@ -64,9 +62,9 @@ const ComponentThemeLanguageSelector = React.memo((props: IComponentProps) => {
   const mainLangId = useAppSelector((state) => state.settingState.mainLangId);
 
   const [selectedLangId, setSelectedLangId] = React.useState(
-    ArrayLibrary.findSingle(languages, '_id', props.selectedLangId)?._id ??
-      ArrayLibrary.findSingle(languages, '_id', mainLangId)?._id ??
-      initialState.selectedLangId
+    ArrayLibrary.findSingle(languages, "_id", props.selectedLangId)?._id ??
+      ArrayLibrary.findSingle(languages, "_id", mainLangId)?._id ??
+      initialState.selectedLangId,
   );
 
   const onChange = (newValue: ILanguageGetResultService) => {
@@ -74,7 +72,7 @@ const ComponentThemeLanguageSelector = React.memo((props: IComponentProps) => {
     props.onChange(newValue);
   };
 
-  const selectedLanguage = ArrayLibrary.findSingle(languages, '_id', selectedLangId);
+  const selectedLanguage = ArrayLibrary.findSingle(languages, "_id", selectedLangId);
 
   if (!selectedLanguage) {
     return null;
@@ -91,7 +89,7 @@ const ComponentThemeLanguageSelector = React.memo((props: IComponentProps) => {
   return (
     <ComponentInputSelect
       mainDivCustomClassName="content-language"
-      title={t('contentLanguage')}
+      title={t("contentLanguage")}
       formatOptionLabel={Item}
       options={options}
       value={{

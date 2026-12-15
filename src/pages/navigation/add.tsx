@@ -24,7 +24,7 @@ import { useDidMount, useEffectAfterDidMount } from '@library/react/hooks';
 import ComponentSpinnerDonut from '@components/elements/spinners/donut';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { NavigationSchema } from 'schemas/navigation.schema';
+import { NavigationSchema } from '@schemas/navigation.schema';
 import ComponentPageNavigationAddHeader from '@components/pages/navigation/add/header';
 import ComponentPageNavigationAddTabGeneral from '@components/pages/navigation/add/tabGeneral';
 import ComponentPageNavigationAddTabOptions from '@components/pages/navigation/add/tabOptions';
@@ -32,7 +32,6 @@ import { IActionWithPayload } from 'types/hooks';
 import { useToast } from '@hooks/toast';
 import ComponentThemeTabs from '@components/theme/tabs';
 import ComponentThemeTab from '@components/theme/tabs/tab';
-import ComponentThemeToolTipFormFieldErrors from '@components/theme/tooltip/formFieldErrors';
 import { ArrayLibrary } from '@library/variable/array';
 
 export type IPageNavigationAddState = {

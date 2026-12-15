@@ -18,11 +18,9 @@ import { useDidMount, useEffectAfterDidMount } from '@library/react/hooks';
 import ComponentPageECommerceSettingsTabGeneral from '@components/pages/e-commerce/settings/tabGeneral';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { SettingSchema } from 'schemas/setting.schema';
+import { SettingSchema } from '@schemas/setting.schema';
 import { IActionWithPayload } from 'types/hooks';
-import { useToast } from 'hooks/toast';
-import ComponentThemeTabs from '@components/theme/tabs';
-import ComponentThemeTab from '@components/theme/tabs/tab';
+import { useToast } from '@hooks/toast';
 
 export type IPageECommerceSettingsState = {
   currencyTypes: IComponentInputSelectData[];

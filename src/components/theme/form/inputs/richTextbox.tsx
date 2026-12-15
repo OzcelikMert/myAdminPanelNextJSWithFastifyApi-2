@@ -6,13 +6,17 @@ import { ObjectUtil } from '@utils/object.util';
 import dynamic from 'next/dynamic';
 import React from 'react';
 import { Controller, Control } from 'react-hook-form';
+import type { IRichTextboxProps } from '../../../elements/inputs/richTextbox.js';
+import type { IJodit } from 'jodit/esm/types/jodit';
 
-const ComponentInputRichTextbox = dynamic(
-  () => import('@components/elements/inputs/richTextbox'),
+const ComponentInputRichTextbox = dynamic<IRichTextboxProps & React.RefAttributes<IJodit>>(
+  () => import('@components/elements/inputs/richTextbox.tsx').then((module) => ({
+    default: module.default as unknown as React.ComponentType<IRichTextboxProps & React.RefAttributes<IJodit>>,
+  })),
   { ssr: false }
 );
 
-type IComponentProps = {
+export type IRichTextboxFieldProps = {
   title?: string;
   name: string;
   control?: Control<any>;
@@ -20,7 +24,7 @@ type IComponentProps = {
 };
 
 const ComponentThemeFormInputRichTextbox = React.memo(
-  (props: IComponentProps) => {
+  (props: IRichTextboxFieldProps) => {
     const t = useAppSelector(selectTranslation);
 
     return (

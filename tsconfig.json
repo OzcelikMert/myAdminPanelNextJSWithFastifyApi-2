@@ -10,6 +10,7 @@
     "esModuleInterop": true,
     "allowJs": true,
     "allowArbitraryExtensions": true,
+    "allowImportingTsExtensions": true,
     "noEmit": true,
     "sourceMap": true,
     "incremental": true,
@@ -28,7 +29,8 @@
       "@library/*": ["./src/library/*"],
       "@utils/*": ["./src/utils/*"],
       "@hooks/*": ["./src/hooks/*"],
-      "@redux/*": ["./src/redux/*"]
+      "@redux/*": ["./src/redux/*"],
+      "@schemas/*": ["./src/schemas/*"]
     }
   },
   "include": [

@@ -25,7 +25,7 @@ import { useDidMount, useEffectAfterDidMount } from '@library/react/hooks';
 import ComponentSpinnerDonut from '@components/elements/spinners/donut';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { PostTermSchema } from 'schemas/postTerm.schema';
+import { PostTermSchema } from '@schemas/postTerm.schema';
 import { IPostTermModel } from 'types/models/postTerm.model';
 import ComponentPagePostTermAddHeader from '@components/pages/post/term/add/header';
 import ComponentPagePostTermAddTabGeneral from '@components/pages/post/term/add/tabGeneral';

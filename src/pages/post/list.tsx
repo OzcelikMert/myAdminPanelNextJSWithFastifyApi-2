@@ -1,3 +1,4 @@
+import { StringLibrary } from '@library/variable/string';
 import React, { useReducer, useState } from 'react';
 import Swal from 'sweetalert2';
 import { PostService } from '@services/post.service';
@@ -643,7 +644,7 @@ export default function PagePostList() {
                       }
                     >
                       <i className="fa fa-pencil-square-o"></i>{' '}
-                      {t('editCategories').toCapitalizeCase()}
+                      {StringLibrary.toCapitalizeCase(t('editCategories'))}
                     </button>
                   </div>
                 ) : null}
@@ -661,7 +662,7 @@ export default function PagePostList() {
                       }
                     >
                       <i className="fa fa-pencil-square-o"></i>{' '}
-                      {t('editTags').toCapitalizeCase()}
+                      {StringLibrary.toCapitalizeCase(t('editTags'))}
                     </button>
                   </div>
                 ) : null}
@@ -678,7 +679,7 @@ export default function PagePostList() {
                       }
                     >
                       <i className="fa fa-pencil-square-o"></i>{' '}
-                      {t('editAttribute').toCapitalizeCase()}
+                      {StringLibrary.toCapitalizeCase(t('editAttribute'))}
                     </button>
                   </div>
                 ) : null}
@@ -691,7 +692,7 @@ export default function PagePostList() {
                       }
                     >
                       <i className="fa fa-pencil-square-o"></i>{' '}
-                      {t('editVariation').toCapitalizeCase()}
+                      {StringLibrary.toCapitalizeCase(t('editVariation'))}
                     </button>
                   </div>
                 ) : null}

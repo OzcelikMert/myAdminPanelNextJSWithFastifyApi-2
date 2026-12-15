@@ -6,7 +6,7 @@ const getWebsiteURL = (...paths: (number | string)[]) => {
   let website = `${process.env.WEBSITE_PROTOCOL}://${process.env.WEBSITE_HOST}${process.env.WEBSITE_PORT ? `:${process.env.WEBSITE_PORT}` : ''}`;
 
   if (paths && paths.length > 0) {
-    return createPath(website, ...paths).removeFirstChar();
+    return createPath(website, ...paths).slice(1);
   }
   return website;
 };

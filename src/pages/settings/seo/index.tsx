@@ -20,7 +20,7 @@ import { useDidMount, useEffectAfterDidMount } from '@library/react/hooks';
 import ComponentSpinnerDonut from '@components/elements/spinners/donut';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { SettingSchema } from 'schemas/setting.schema';
+import { SettingSchema } from '@schemas/setting.schema';
 import ComponentPageSettingsSEOHeader from '@components/pages/settings/seo/header';
 import { IActionWithPayload } from 'types/hooks';
 import { useToast } from '@hooks/toast';

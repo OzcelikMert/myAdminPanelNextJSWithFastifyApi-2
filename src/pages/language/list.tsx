@@ -1,4 +1,3 @@
-import { TableColumn } from 'react-data-table-component';
 import ComponentDataTable, {
   IComponentDataTableColumn,
 } from '@components/elements/table/dataTable';
@@ -12,7 +11,7 @@ import { LanguageEndPointPermission } from '@constants/endPointPermissions/langu
 import { EndPoints } from '@constants/endPoints';
 import { ImageSourceUtil } from '@utils/imageSource.util';
 import { RouteUtil } from '@utils/route.util';
-import React, { use, useEffect, useReducer, useState } from 'react';
+import React, { useReducer, useState } from 'react';
 import { useAppDispatch, useAppSelector } from '@redux/hooks';
 import { selectTranslation } from '@redux/features/translationSlice';
 import { useRouter } from 'next/router';

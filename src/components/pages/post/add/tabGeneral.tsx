@@ -6,6 +6,7 @@ import ComponentThemeFormInputSelect from '@components/theme/form/inputs/select'
 import { IPagePostAddState } from '@pages/post/add';
 import ComponentThemeFormSelectImage from '@components/theme/form/inputs/selectImage';
 import { PostTermTypeId } from '@constants/postTermTypes';
+import { StringLibrary } from '@library/variable/string';
 
 type IComponentProps = {
   categoryTerms?: IPagePostAddState['categoryTerms'];
@@ -84,7 +85,7 @@ const ComponentPagePostAddTabGeneral = React.memo((props: IComponentProps) => {
       </div>
       <div className="col-md-7">
         <ComponentThemeFormInput
-          title={t('shortContent').toCapitalizeCase()}
+          title={StringLibrary.toCapitalizeCase(t('shortContent'))}
           name={
             props.isECommerceVariation
               ? `eCommerce.variations.${props.index}.product.contents.shortContent`
@@ -101,7 +102,7 @@ const ComponentPagePostAddTabGeneral = React.memo((props: IComponentProps) => {
               <ComponentThemeFormInputSelect
                 title={t('category')}
                 name="categories"
-                placeholder={t('chooseCategory').toCapitalizeCase()}
+                placeholder={StringLibrary.toCapitalizeCase(t('chooseCategory'))}
                 isMulti
                 closeMenuOnSelect={false}
                 options={props.categoryTerms}
@@ -130,7 +131,7 @@ const ComponentPagePostAddTabGeneral = React.memo((props: IComponentProps) => {
               <ComponentThemeFormInputSelect
                 title={t('tag')}
                 name="tags"
-                placeholder={t('chooseTag').toCapitalizeCase()}
+                placeholder={StringLibrary.toCapitalizeCase(t('chooseTag'))}
                 isMulti
                 closeMenuOnSelect={false}
                 options={props.tagTerms}

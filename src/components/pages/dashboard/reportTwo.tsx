@@ -2,7 +2,7 @@ import React from 'react';
 import { useAppSelector } from '@redux/hooks';
 import { selectTranslation } from '@redux/features/translationSlice';
 import { IPageDashboardState } from '@pages/dashboard';
-import WorldMap from 'react-svg-worldmap';
+import WorldMap, { ISOCode } from 'react-svg-worldmap';
 import ComponentChartArea from '@components/elements/charts/area';
 
 type IComponentProps = {
@@ -76,7 +76,7 @@ const ComponentPageDashboardReportTwo = React.memo((props: IComponentProps) => {
                 data={props.viewsWithStatistics.country.map((view) => ({
                   country: (
                     view._id || window.navigator.language.slice(3)
-                  ).toLowerCase(),
+                  ).toLowerCase() as ISOCode,
                   value: view.total,
                 }))}
               />

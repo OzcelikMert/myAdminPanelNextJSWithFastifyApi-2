@@ -1,6 +1,5 @@
 import React, { useReducer, useState } from 'react';
 import { AuthService } from '@services/auth.service';
-import { IUserGetResultService } from 'types/services/user.service';
 import Image from 'next/image';
 import { EndPoints } from '@constants/endPoints';
 import { RouteUtil } from '@utils/route.util';
@@ -15,7 +14,7 @@ import ComponentThemeForm from '@components/theme/form';
 import { useDidMount, useEffectAfterDidMount } from '@library/react/hooks';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { AuthSchema, IAuthPostSchema } from 'schemas/auth.schema';
+import { AuthSchema } from '@schemas/auth.schema';
 import ComponentPageLoginForm from '@components/pages/login/form';
 import { IAuthLoginParamService, IAuthLoginResultService } from 'types/services/auth.service';
 import { IActionWithPayload } from 'types/hooks';

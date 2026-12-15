@@ -1,3 +1,4 @@
+import { StringLibrary } from '@library/variable/string';
 import React from 'react';
 import { useAppSelector } from '@redux/hooks';
 import { selectTranslation } from '@redux/features/translationSlice';
@@ -46,7 +47,7 @@ const ComponentPageSettingsGeneralTabGeneral = React.memo(
         </div>
         <div className="col-md-7">
           <ComponentThemeFormInputSelect
-            title={t('adminPanelLanguage').toCapitalizeCase()}
+            title={StringLibrary.toCapitalizeCase(t('adminPanelLanguage'))}
             name="panelLangId"
             isMulti={false}
             isSearchable={false}

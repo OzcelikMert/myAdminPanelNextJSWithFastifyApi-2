@@ -17,7 +17,7 @@ import ComponentThemeForm from '@components/theme/form';
 import { useDidMount, useEffectAfterDidMount } from '@library/react/hooks';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { SettingSchema } from 'schemas/setting.schema';
+import { SettingSchema } from '@schemas/setting.schema';
 import ComponentPageSettingsContactFormsItem from '@components/pages/settings/contact-forms/item';
 import ComponentPageSettingsContactFormsEditModal from '@components/pages/settings/contact-forms/editModal';
 import { IActionWithPayload } from 'types/hooks';

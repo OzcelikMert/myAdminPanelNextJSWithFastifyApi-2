@@ -17,7 +17,7 @@ import { setIsPageLoadingState } from '@redux/features/pageSlice';
 import { useDidMount, useEffectAfterDidMount } from '@library/react/hooks';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { SettingSchema } from 'schemas/setting.schema';
+import { SettingSchema } from '@schemas/setting.schema';
 import ComponentPageSettingsSocialMediaItem from '@components/pages/settings/social-media/item';
 import ComponentPageSettingsSocialMediaEditModal from '@components/pages/settings/social-media/editModal';
 import { IActionWithPayload } from 'types/hooks';

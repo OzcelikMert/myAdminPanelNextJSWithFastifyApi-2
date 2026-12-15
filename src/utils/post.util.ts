@@ -5,7 +5,7 @@ import { EndPoints } from '@constants/endPoints';
 import { PathUtil } from '@utils/path.util';
 import { PostEndPoint } from '@constants/endPoints/post.endPoint';
 import { IBreadCrumbData } from '@redux/features/breadCrumbSlice';
-import { PostSchema } from 'schemas/post.schema';
+import { PostSchema } from '@schemas/post.schema';
 import { ArrayLibrary } from '@library/variable/array';
 
 const getPagePath = (postTypeId: PostTypeId) => {

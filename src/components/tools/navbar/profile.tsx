@@ -1,3 +1,4 @@
+import { StringLibrary } from '@library/variable/string';
 import React from 'react';
 import { Dropdown } from 'react-bootstrap';
 import Image from 'next/image';
@@ -53,7 +54,7 @@ const ComponentToolNavbarProfile = React.memo((props: IComponentProps) => {
           }
         >
           <i className="mdi mdi-key me-2 text-primary"></i>
-          {t('changePassword').toCapitalizeCase()}
+          {StringLibrary.toCapitalizeCase(t('changePassword'))}
         </Dropdown.Item>
         <Dropdown.Item
           onClick={() =>

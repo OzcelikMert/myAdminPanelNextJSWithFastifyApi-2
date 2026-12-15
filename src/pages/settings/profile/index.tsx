@@ -12,7 +12,7 @@ import { setBreadCrumbState } from '@redux/features/breadCrumbSlice';
 import { useDidMount, useEffectAfterDidMount } from '@library/react/hooks';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { UserSchema } from 'schemas/user.schema';
+import { UserSchema } from '@schemas/user.schema';
 import ComponentPageProfileForm from '@components/pages/settings/profile/form';
 import ComponentPageProfileImage from '@components/pages/settings/profile/image';
 import ComponentPageProfileMainInfo from '@components/pages/settings/profile/mainInfo';
