@@ -10,6 +10,7 @@ import { useAppSelector } from '@redux/hooks';
 import { selectTranslation } from '@redux/features/translationSlice';
 import { I18Util } from '@utils/i18.util';
 import { omit } from 'lodash';
+import { ArrayLibrary } from '@library/variable/array';
 
 type IComponentProps<T = any> = {
   key?: string;
@@ -47,9 +48,9 @@ const ComponentThemeFormInputSelect = React.memo((props: IComponentProps) => {
   ) => {
     let newValue;
     if (Array.isArray(value)) {
-      newValue = options.findMulti('value', value);
+      newValue = ArrayLibrary.findMulti(options, 'value', value);
     } else {
-      newValue = options.findSingle('value', value);
+      newValue = ArrayLibrary.findSingle(options, 'value', value);
     }
 
     return (

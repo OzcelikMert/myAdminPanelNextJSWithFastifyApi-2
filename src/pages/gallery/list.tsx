@@ -18,6 +18,7 @@ import { useDidMount, useEffectAfterDidMount } from '@library/react/hooks';
 import { IActionWithPayload } from 'types/hooks';
 import { useToast } from '@hooks/toast';
 import { Id } from 'react-toastify';
+import { ArrayLibrary } from '@library/variable/array';
 
 type IPageState = {
   items: IGalleryGetResultService[];
@@ -284,7 +285,7 @@ export default function PageGalleryList(props: IPageProps) {
   const onSubmit = () => {
     if (props.onSubmit) {
       const selectedImages = state.selectedItems;
-      const foundSelectedItems = state.items.findMulti(
+      const foundSelectedItems = ArrayLibrary.findMulti(state.items, 
         '_id',
         selectedImages.map((item) => item._id)
       );

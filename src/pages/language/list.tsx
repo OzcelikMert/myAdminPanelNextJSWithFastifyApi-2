@@ -22,6 +22,7 @@ import { SortUtil } from '@utils/sort.util';
 import { useDidMount, useEffectAfterDidMount } from '@library/react/hooks';
 import { IActionWithPayload } from 'types/hooks';
 import { useToast } from '@hooks/toast';
+import { ArrayLibrary } from '@library/variable/array';
 
 type IPageState = {
   items: ILanguageGetResultService[];
@@ -138,7 +139,7 @@ export default function PageSettingLanguageList() {
 
     if (serviceResult.status) {
       const newItems = state.items;
-      const newItem = newItems.findSingle('_id', state.selectedItemId);
+      const newItem = ArrayLibrary.findSingle(newItems, '_id', state.selectedItemId);
       if (newItem) {
         newItem.rank = rank;
       }
@@ -268,7 +269,7 @@ export default function PageSettingLanguageList() {
     ];
   };
 
-  const selectedItem = state.items.findSingle('_id', state.selectedItemId);
+  const selectedItem = ArrayLibrary.findSingle(state.items, '_id', state.selectedItemId);
 
   return isPageLoading ? null : (
     <div className="page-post">

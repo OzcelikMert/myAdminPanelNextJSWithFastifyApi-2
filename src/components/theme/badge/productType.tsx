@@ -2,6 +2,7 @@ import React, { Component } from 'react';
 import { ProductTypeId, productTypes } from '@constants/productTypes';
 import { useAppSelector } from '@redux/hooks';
 import { selectTranslation } from '@redux/features/translationSlice';
+import { ArrayLibrary } from '@library/variable/array';
 
 export function getProductTypeColor(typeId: ProductTypeId): string {
   let className = ``;
@@ -31,7 +32,7 @@ const ComponentThemeBadgeProductType = React.memo((props: IComponentProps) => {
     <label
       className={`badge badge-gradient-${getProductTypeColor(props.typeId)} text-start ${props.className ?? ''}`}
     >
-      {t(productTypes.findSingle('id', props.typeId)?.langKey ?? '[noLangAdd]')}
+      {t(ArrayLibrary.findSingle(productTypes, 'id', props.typeId)?.langKey ?? '[noLangAdd]')}
     </label>
   );
 });

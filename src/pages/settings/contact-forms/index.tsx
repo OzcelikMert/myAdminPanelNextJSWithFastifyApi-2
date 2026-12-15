@@ -22,6 +22,8 @@ import ComponentPageSettingsContactFormsItem from '@components/pages/settings/co
 import ComponentPageSettingsContactFormsEditModal from '@components/pages/settings/contact-forms/editModal';
 import { IActionWithPayload } from 'types/hooks';
 import { useToast } from '@hooks/toast';
+import { ArrayLibrary } from '@library/variable/array';
+import { StringLibrary } from '@library/variable/string';
 
 type IPageState = {
   items: ISettingContactFormModel[];
@@ -163,7 +165,7 @@ export default function PageSettingsContactForms() {
   };
 
   const onCreate = () => {
-    const _id = String.createId();
+    const _id = StringLibrary.createId();
     const newContactForms = form.getValues().contactForms;
     newContactForms.push({
       _id: _id,
@@ -185,7 +187,7 @@ export default function PageSettingsContactForms() {
 
   const onAccept = async (newItem: ISettingContactFormModel) => {
     const newContactForms = form.getValues().contactForms;
-    const index = newContactForms.indexOfKey('_id', state.selectedItemId);
+    const index = ArrayLibrary.indexOfKey(newContactForms, '_id', state.selectedItemId);
     if (index > -1) {
       form.setValue(`contactForms.${index}`, newItem);
       form.trigger(`contactForms.${index}`);
@@ -201,7 +203,7 @@ export default function PageSettingsContactForms() {
 
   const onDelete = async (_id: string) => {
     const newContactForms = form.getValues().contactForms;
-    const index = newContactForms.indexOfKey('_id', _id);
+    const index = ArrayLibrary.indexOfKey(newContactForms, '_id', _id);
     const result = await Swal.fire({
       title: t('deleteAction'),
       html: t('deleteItemQuestionWithItemName', [newContactForms[index].key]),
@@ -219,7 +221,7 @@ export default function PageSettingsContactForms() {
   };
 
   const formValues = form.getValues();
-  const selectedItem = formValues.contactForms.findSingle(
+  const selectedItem = ArrayLibrary.findSingle(formValues.contactForms, 
     '_id',
     state.selectedItemId
   );

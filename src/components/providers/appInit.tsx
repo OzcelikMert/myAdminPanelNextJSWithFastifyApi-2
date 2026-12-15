@@ -15,6 +15,7 @@ import { PanelLanguageCodes, panelLanguages } from '@constants/panelLanguages';
 import { fetchTranslationState } from '@redux/features/translationSlice';
 import { LocalStorageUtil } from '@utils/localStorage.util';
 import { useDidMount } from '@library/react/hooks';
+import { ArrayLibrary } from '@library/variable/array';
 
 type IComponentProps = {
   children: React.ReactNode;
@@ -49,7 +50,7 @@ const ComponentProviderAppInit = (props: IComponentProps) => {
     );
     if (serviceResult.status && serviceResult.data) {
       const foundDefaultLanguage =
-        serviceResult.data.findSingle('isDefault', true) ??
+        ArrayLibrary.findSingle(serviceResult.data, 'isDefault', true) ??
         serviceResult.data[0];
       appDispatch(setLanguagesState(serviceResult.data));
       appDispatch(setMainLangIdState(foundDefaultLanguage._id));
@@ -73,7 +74,7 @@ const ComponentProviderAppInit = (props: IComponentProps) => {
   };
 
   const setPanelLanguage = async () => {
-    const panelLanguage = panelLanguages.findSingle(
+    const panelLanguage = ArrayLibrary.findSingle(panelLanguages, 
       'id',
       LocalStorageUtil.getLanguageId()
     );

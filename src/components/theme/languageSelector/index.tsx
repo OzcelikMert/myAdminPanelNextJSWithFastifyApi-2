@@ -8,6 +8,7 @@ import { ILanguageGetResultService } from 'types/services/language.service';
 import { useAppSelector } from '@redux/hooks';
 import { selectTranslation } from '@redux/features/translationSlice';
 import ComponentThemeToolTipMissingLanguages, {
+import { ArrayLibrary } from '@library/variable/array';
   IAlternate,
 } from '../tooltip/missingLanguages';
 
@@ -63,8 +64,8 @@ const ComponentThemeLanguageSelector = React.memo((props: IComponentProps) => {
   const mainLangId = useAppSelector((state) => state.settingState.mainLangId);
 
   const [selectedLangId, setSelectedLangId] = React.useState(
-    languages.findSingle('_id', props.selectedLangId)?._id ??
-      languages.findSingle('_id', mainLangId)?._id ??
+    ArrayLibrary.findSingle(languages, '_id', props.selectedLangId)?._id ??
+      ArrayLibrary.findSingle(languages, '_id', mainLangId)?._id ??
       initialState.selectedLangId
   );
 
@@ -73,7 +74,7 @@ const ComponentThemeLanguageSelector = React.memo((props: IComponentProps) => {
     props.onChange(newValue);
   };
 
-  const selectedLanguage = languages.findSingle('_id', selectedLangId);
+  const selectedLanguage = ArrayLibrary.findSingle(languages, '_id', selectedLangId);
 
   if (!selectedLanguage) {
     return null;

@@ -1,15 +1,14 @@
-import React, { useReducer } from 'react';
-import JoditEditor, {
-  IJoditEditorProps,
-  Jodit as JoditReact,
-} from 'jodit-react';
-import ComponentThemeChooseImage from '@components/theme/chooseImage';
-import { Config } from 'jodit/types/config';
-import Spinner from 'react-bootstrap/Spinner';
-import { ImageSourceUtil } from '@utils/imageSource.util';
-import { IJodit } from 'jodit/types/types';
-import { useDidMount } from '@library/react/hooks';
-import { IActionWithPayload } from 'types/hooks';
+import React, { useReducer } from "react";
+import JoditEditor from "jodit-react";
+import type { JoditEditorProps, } from "jodit-react";
+import type { IJodit } from "jodit/types/types";
+import ComponentThemeChooseImage from "@components/theme/chooseImage";
+import { Config } from "jodit/types/config";
+import Spinner from "react-bootstrap/Spinner";
+import { ImageSourceUtil } from "@utils/imageSource.util";
+import { useDidMount } from "@library/react/hooks";
+import { IActionWithPayload } from "types/hooks";
+import { StringLibrary } from "@library/variable/string";
 
 type IComponentState = {
   value: string;
@@ -18,7 +17,7 @@ type IComponentState = {
 };
 
 const initialState: IComponentState = {
-  value: '',
+  value: "",
   isGalleryShow: false,
   isLoading: true,
 };
@@ -30,15 +29,9 @@ enum ActionTypes {
 }
 
 type IAction =
-  | IActionWithPayload<ActionTypes.SET_VALUE, IComponentState['value']>
-  | IActionWithPayload<
-      ActionTypes.SET_IS_GALLERY_SHOW,
-      IComponentState['isGalleryShow']
-    >
-  | IActionWithPayload<
-      ActionTypes.SET_IS_LOADING,
-      IComponentState['isLoading']
-    >;
+  | IActionWithPayload<ActionTypes.SET_VALUE, IComponentState["value"]>
+  | IActionWithPayload<ActionTypes.SET_IS_GALLERY_SHOW, IComponentState["isGalleryShow"]>
+  | IActionWithPayload<ActionTypes.SET_IS_LOADING, IComponentState["isLoading"]>;
 
 const reducer = (state: IComponentState, action: IAction): IComponentState => {
   switch (action.type) {
@@ -56,41 +49,41 @@ const reducer = (state: IComponentState, action: IAction): IComponentState => {
 type IComponentProps = {
   hasAnError?: boolean;
   errorText?: string;
-} & Omit<IJoditEditorProps, 'config' | 'onBlur'>;
+} & Omit<JoditEditorProps, "config" | "onBlur">;
 
 const ComponentInputRichTextbox = React.memo(
-  React.forwardRef<JoditReact, IComponentProps>((props, ref) => {
+  React.forwardRef<IJodit, IComponentProps>((props, ref) => {
     const configRef = React.useRef<Partial<Config>>({
       extraIcons: {
         gallery: `<i class="mdi mdi-folder-multiple-image"></i>`,
       },
       useNativeTooltip: false,
       safeMode: false,
-      activeButtonsInReadOnly: ['source', 'fullsize', 'print', 'about', 'dots'],
-      toolbarButtonSize: 'middle',
-      theme: 'default',
-      editorClassName: 'rich-text-box',
+      activeButtonsInReadOnly: ["source", "fullsize", "print", "about", "dots"],
+      toolbarButtonSize: "middle",
+      theme: "default",
+      editorClassName: "rich-text-box",
       triggerChangeEvent: true,
       editHTMLDocumentMode: true,
-      defaultActionOnPaste: 'insert_clear_html',
-      width: 'auto',
-      height: '550px',
-      direction: 'ltr',
-      language: 'auto',
+      defaultActionOnPaste: "insert_clear_html",
+      width: "auto",
+      height: "550px",
+      direction: "ltr",
+      language: "auto",
       toolbar: true,
-      enter: 'p',
+      enter: "p",
       useSplitMode: false,
-      colorPickerDefaultTab: 'color',
+      colorPickerDefaultTab: "color",
       imageDefaultWidth: 300,
       removeButtons: [],
       disablePlugins: [],
-      extraButtons: [{ name: 'chooseImage' }],
+      extraButtons: [{ name: "chooseImage" }],
       controls: {
         chooseImage: {
-          name: 'chooseImage',
-          icon: 'gallery',
-          text: 'Gallery Images',
-          tooltip: 'Choose a image in gallery',
+          name: "chooseImage",
+          icon: "gallery",
+          text: "Gallery Images",
+          tooltip: "Choose a image in gallery",
           exec: (_view) => onClickChooseImage(_view as IJodit),
         },
       },
@@ -117,9 +110,7 @@ const ComponentInputRichTextbox = React.memo(
     const onSelectedImage = (images: string[]) => {
       if (viewRef.current) {
         for (const image of images) {
-          viewRef.current.s.insertImage(
-            ImageSourceUtil.getUploadedImageSrc(image)
-          );
+          viewRef.current.s.insertImage(ImageSourceUtil.getUploadedImageSrc(image));
         }
       }
     };
@@ -131,7 +122,7 @@ const ComponentInputRichTextbox = React.memo(
     return state.isLoading ? (
       <Spinner animation="border" />
     ) : (
-      <div id={`themeRichTextBox_${String.createId()}`} className="theme-input">
+      <div id={`themeRichTextBox_${StringLibrary.createId()}`} className="theme-input">
         <ComponentThemeChooseImage
           isMulti={true}
           isShow={state.isGalleryShow}
@@ -152,12 +143,10 @@ const ComponentInputRichTextbox = React.memo(
             />
           }
         </React.Fragment>
-        {props.hasAnError ? (
-          <div className="error-text">{props.errorText}</div>
-        ) : null}
+        {props.hasAnError ? <div className="error-text">{props.errorText}</div> : null}
       </div>
     );
-  })
+  }),
 );
 
 export default ComponentInputRichTextbox;

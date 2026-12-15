@@ -2,6 +2,7 @@ import React, { Component } from 'react';
 import { PageTypeId, pageTypes } from '@constants/pageTypes';
 import { selectTranslation } from '@redux/features/translationSlice';
 import { useAppSelector } from '@redux/hooks';
+import { ArrayLibrary } from '@library/variable/array';
 
 export function getPageTypeColor(typeId: PageTypeId): string {
   let className = ``;
@@ -36,7 +37,7 @@ const ComponentThemeBadgePageType = React.memo((props: IComponentProps) => {
     <label
       className={`badge badge-gradient-${getPageTypeColor(props.typeId)} text-start ${props.className ?? ''}`}
     >
-      {t(pageTypes.findSingle('id', props.typeId)?.langKey ?? '[noLangAdd]')}
+      {t(ArrayLibrary.findSingle(pageTypes, 'id', props.typeId)?.langKey ?? '[noLangAdd]')}
     </label>
   );
 });

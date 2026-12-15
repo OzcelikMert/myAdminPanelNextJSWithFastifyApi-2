@@ -50,6 +50,8 @@ import { useToast } from '@hooks/toast';
 import ComponentThemeTabs from '@components/theme/tabs';
 import ComponentThemeTab from '@components/theme/tabs/tab';
 import { ComponentEndPointPermission } from '@constants/endPointPermissions/component.endPoint.permission';
+import { ArrayLibrary } from '@library/variable/array';
+import { StringLibrary } from '@library/variable/string';
 
 export type IPagePostAddState = {
   authors: IComponentInputSelectData<string>[];
@@ -681,7 +683,7 @@ export default function PagePostAdd() {
         await navigatePage();
       } else {
         if (
-          (state.item?.alternates?.indexOfKey('langId', state.langId) ?? -1) < 0
+          ((state.item?.alternates == null ? undefined : ArrayLibrary.indexOfKey(state.item?.alternates, 'langId', state.langId)) ?? -1) < 0
         ) {
           const newItem: IPagePostAddState['item'] = {
             ...state.item!,
@@ -744,7 +746,7 @@ export default function PagePostAdd() {
     form.setValue('contents.buttons', [
       ...(formValues.contents.buttons ?? []),
       {
-        _id: String.createId(),
+        _id: StringLibrary.createId(),
         title: '',
         url: '',
       },
@@ -786,7 +788,7 @@ export default function PagePostAdd() {
   ) => {
     const variations = form.getValues().eCommerce?.variations ?? [];
 
-    const selectedVariation = variations.findSingle('_id', variationId);
+    const selectedVariation = ArrayLibrary.findSingle(variations, '_id', variationId);
 
     if (!selectedVariation) {
       return false;
@@ -799,9 +801,11 @@ export default function PagePostAdd() {
           if (option.attributeId == attributeId) {
             return option.variationTermId == variationTermId;
           } else {
-            const selectedVariationOption = (
-              selectedVariation! as IPostGetResultServiceECommerceVariation
-            ).options.findSingle('attributeId', option.attributeId);
+            const selectedVariationOption = ArrayLibrary.findSingle(
+              (selectedVariation! as IPostGetResultServiceECommerceVariation).options,
+              'attributeId',
+              option.attributeId
+            );
             return (
               option.variationTermId == selectedVariationOption?.variationTermId
             );
@@ -813,7 +817,7 @@ export default function PagePostAdd() {
   const onClickAddNewAttribute = () => {
     const formValues = form.getValues();
     if (state.attributeTerms.length > 0 && formValues.eCommerce) {
-      const _id = String.createId();
+      const _id = StringLibrary.createId();
 
       form.setValue(
         `eCommerce.attributes.${(formValues.eCommerce.attributes ?? []).length}`,
@@ -829,7 +833,7 @@ export default function PagePostAdd() {
         form.setValue(
           `eCommerce.defaultVariationOptions.${(formValues.eCommerce.defaultVariationOptions ?? []).length}`,
           {
-            _id: String.createId(),
+            _id: StringLibrary.createId(),
             attributeId: _id,
             variationTermId: '',
           }
@@ -842,7 +846,7 @@ export default function PagePostAdd() {
             options: [
               ...variation.options,
               {
-                _id: String.createId(),
+                _id: StringLibrary.createId(),
                 attributeId: _id,
                 variationTermId: '',
               },
@@ -867,15 +871,15 @@ export default function PagePostAdd() {
     const formValues = form.getValues();
 
     if (formValues.eCommerce) {
-      const _id = String.createId();
-      const productId = String.createId();
+      const _id = StringLibrary.createId();
+      const productId = StringLibrary.createId();
 
       form.setValue(
         `eCommerce.variations.${(formValues.eCommerce.variations ?? []).length}`,
         {
           _id: _id,
           options: formValues.eCommerce.attributes.map((attribute) => ({
-            _id: String.createId(),
+            _id: StringLibrary.createId(),
             attributeId: attribute._id,
             variationTermId: '',
           })),
@@ -925,7 +929,7 @@ export default function PagePostAdd() {
     if (formValues.eCommerce) {
       const attributes = formValues.eCommerce.attributes;
       if (attributes) {
-        const indexAttribute = attributes?.indexOfKey('_id', attributeId);
+        const indexAttribute = (attributes == null ? undefined : ArrayLibrary.indexOfKey(attributes, '_id', attributeId));
         if (typeof indexAttribute === 'number' && indexAttribute > -1) {
           const attribute = attributes[indexAttribute];
           if (attribute.attributeTermId != attributeTermId) {
@@ -979,7 +983,7 @@ export default function PagePostAdd() {
     if (formValues.eCommerce) {
       const attributes = formValues.eCommerce.attributes;
       if (attributes) {
-        const indexAttribute = attributes?.indexOfKey('_id', attributeId);
+        const indexAttribute = (attributes == null ? undefined : ArrayLibrary.indexOfKey(attributes, '_id', attributeId));
         if (typeof indexAttribute === 'number' && indexAttribute > -1) {
           const attribute = attributes[indexAttribute];
 
@@ -1035,10 +1039,10 @@ export default function PagePostAdd() {
       if (!checkSameVariation(variationId, attributeId, variationTermId)) {
         const variations = formValues.eCommerce.variations;
         if (variations) {
-          const indexVariation = variations.indexOfKey('_id', variationId);
+          const indexVariation = ArrayLibrary.indexOfKey(variations, '_id', variationId);
           if (typeof indexVariation === 'number' && indexVariation > -1) {
             const variation = variations[indexVariation];
-            const indexOption = variation.options.indexOfKey(
+            const indexOption = ArrayLibrary.indexOfKey(variation.options, 
               'attributeId',
               attributeId
             );

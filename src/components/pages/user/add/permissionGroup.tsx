@@ -6,6 +6,7 @@ import { IPermissionGroup } from 'types/constants/permissionGroups';
 import ComponentFieldSet from '@components/elements/fieldSet';
 import ComponentPageUserAddPermission from './permission';
 import { PermissionId } from '@constants/permissions';
+import { ArrayLibrary } from '@library/variable/array';
 
 type IComponentProps = {
   permissions: IPageUserAddState['permissions'];
@@ -18,7 +19,7 @@ const ComponentPageUserAddPermissionGroup = React.memo(
   (props: IComponentProps) => {
     const t = useAppSelector(selectTranslation);
 
-    const foundPermissions = props.permissions.findMulti(
+    const foundPermissions = ArrayLibrary.findMulti(props.permissions, 
       'groupId',
       props.item.id
     );

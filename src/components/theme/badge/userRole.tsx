@@ -2,6 +2,7 @@ import React from 'react';
 import { UserRoleId, userRoles } from '@constants/userRoles';
 import { useAppSelector } from '@redux/hooks';
 import { selectTranslation } from '@redux/features/translationSlice';
+import { ArrayLibrary } from '@library/variable/array';
 
 export function getUserRoleColor(roleId: UserRoleId): string {
   let className = ``;
@@ -38,7 +39,7 @@ const ComponentThemeBadgeUserRole = React.memo((props: IComponentProps) => {
       className={`badge badge-gradient-${getUserRoleColor(props.userRoleId)} text-start ${props.className ?? ''}`}
     >
       {t(
-        userRoles.findSingle('id', props.userRoleId)?.langKey ?? '[noLangAdd]'
+        ArrayLibrary.findSingle(userRoles, 'id', props.userRoleId)?.langKey ?? '[noLangAdd]'
       )}
     </label>
   );

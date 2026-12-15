@@ -7,6 +7,7 @@ import { EndPoints } from '@constants/endPoints';
 import { RouteUtil } from '@utils/route.util';
 import { ISessionAuthResultService } from 'types/services/auth.service';
 import { IPermissionCheckAndRedirectParamUtil } from 'types/utils/permission.util';
+import { ArrayLibrary } from '@library/variable/array';
 
 export enum PostPermissionMethod {
   GET,
@@ -76,8 +77,8 @@ const checkPermissionRoleRank = (
   minRoleId: UserRoleId,
   checkAlsoEqual: boolean = true
 ): boolean => {
-  const userRole = userRoles.findSingle('id', targetRoleId);
-  const minRole = userRoles.findSingle('id', minRoleId);
+  const userRole = ArrayLibrary.findSingle(userRoles, 'id', targetRoleId);
+  const minRole = ArrayLibrary.findSingle(userRoles, 'id', minRoleId);
 
   return (
     (userRole &&

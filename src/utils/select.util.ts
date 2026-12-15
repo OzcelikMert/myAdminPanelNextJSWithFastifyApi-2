@@ -5,16 +5,17 @@ import { StatusId, status } from '@constants/status';
 import { UserRoleId, userRoles } from '@constants/userRoles';
 import { ITranslationFunc } from '@redux/features/translationSlice';
 import { IPanelLanguage } from 'types/constants/panelLanguages';
+import { ArrayLibrary } from '@library/variable/array';
 
 const getStatus = (statusId: StatusId[], t: ITranslationFunc) => {
-  return status.findMulti('id', statusId).map((item) => ({
+  return ArrayLibrary.findMulti(status, 'id', statusId).map((item) => ({
     value: item.id,
     label: t(item.langKey),
   }));
 };
 
 const getUserRoles = (roleId: UserRoleId[], t: ITranslationFunc) => {
-  return userRoles.findMulti('id', roleId).map((item) => ({
+  return ArrayLibrary.findMulti(userRoles, 'id', roleId).map((item) => ({
     value: item.id,
     label: t(item.langKey),
   }));
@@ -22,7 +23,7 @@ const getUserRoles = (roleId: UserRoleId[], t: ITranslationFunc) => {
 
 const getPanelLanguages = (languageId?: PanelLanguageId[]) => {
   const languages = languageId
-    ? panelLanguages.findMulti('id', languageId)
+    ? ArrayLibrary.findMulti(panelLanguages, 'id', languageId)
     : panelLanguages;
   return languages.map((language) => ({
     label: language.title,
@@ -31,7 +32,7 @@ const getPanelLanguages = (languageId?: PanelLanguageId[]) => {
 };
 
 const getElementTypes = (t: ITranslationFunc, typeId?: ElementTypeId[]) => {
-  const types = typeId ? elementTypes.findMulti('id', typeId) : elementTypes;
+  const types = typeId ? ArrayLibrary.findMulti(elementTypes, 'id', typeId) : elementTypes;
   return types.map((type) => ({
     label: t(type.langKey),
     value: type.id,
@@ -40,7 +41,7 @@ const getElementTypes = (t: ITranslationFunc, typeId?: ElementTypeId[]) => {
 
 const getComponentTypes = (t: ITranslationFunc, typeId?: ComponentTypeId[]) => {
   const types = typeId
-    ? componentTypes.findMulti('id', typeId)
+    ? ArrayLibrary.findMulti(componentTypes, 'id', typeId)
     : componentTypes;
   return types.map((type) => ({
     label: t(type.langKey),

@@ -5,6 +5,7 @@ import { PermissionUtil } from '@utils/permission.util';
 import { UserRoleId } from '@constants/userRoles';
 import ComponentPageComponentAddElement from './element';
 import { IComponentElementModel } from 'types/models/component.model';
+import { ArrayLibrary } from '@library/variable/array';
 
 type IComponentProps = {
   elements: IComponentElementModel[];
@@ -22,8 +23,7 @@ const ComponentPageComponentAddTabElements = React.memo(
       <div className="row mb-3">
         <div className="col-md-7">
           <div className="row">
-            {props.elements
-              ?.orderBy('rank', 'asc')
+            {(props.elements ? ArrayLibrary.orderBy(props.elements, 'rank', 'asc') : [])
               .map((item, index) => (
                 <ComponentPageComponentAddElement
                   key={item._id}

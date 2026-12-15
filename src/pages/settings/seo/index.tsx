@@ -25,6 +25,7 @@ import ComponentPageSettingsSEOHeader from '@components/pages/settings/seo/heade
 import { IActionWithPayload } from 'types/hooks';
 import { useToast } from '@hooks/toast';
 import { I18Util } from '@utils/i18.util';
+import { ArrayLibrary } from '@library/variable/array';
 
 export type IPageSettingsSEOState = {
   langId: string;
@@ -192,7 +193,7 @@ export default function PageSettingsSEO() {
 
     if (serviceResult.status) {
       if (
-        (state.item?.seoContentAlternates?.indexOfKey('langId', state.langId) ??
+        ((state.item?.seoContentAlternates == null ? undefined : ArrayLibrary.indexOfKey(state.item?.seoContentAlternates, 'langId', state.langId)) ??
           -1) < 0
       ) {
         const newItem: IPageSettingsSEOState['item'] = {

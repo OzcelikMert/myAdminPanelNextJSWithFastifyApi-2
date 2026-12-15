@@ -25,6 +25,7 @@ import { setIsPageLoadingState } from '@redux/features/pageSlice';
 import { useDidMount, useEffectAfterDidMount } from '@library/react/hooks';
 import { IActionWithPayload } from 'types/hooks';
 import { useToast } from '@hooks/toast';
+import { ArrayLibrary } from '@library/variable/array';
 
 type IPageState = {
   items: IUserGetResultService[];
@@ -132,7 +133,7 @@ export default function PageUserList() {
       abortControllerRef.current.signal
     );
     if (result.status && result.data) {
-      const items = result.data.orderBy('roleId', 'desc');
+      const items = ArrayLibrary.orderBy(result.data, 'roleId', 'desc');
       dispatch({
         type: ActionTypes.SET_ITEMS,
         payload: items.filter(
@@ -145,7 +146,7 @@ export default function PageUserList() {
   };
 
   const onDelete = async (userId: string) => {
-    const item = state.items.findSingle('_id', userId);
+    const item = ArrayLibrary.findSingle(state.items, '_id', userId);
     if (item) {
       const result = await Swal.fire({
         title: t('deleteAction'),
@@ -220,7 +221,7 @@ export default function PageUserList() {
       {
         id: 'userRole',
         name: t('role'),
-        selector: (row) => userRoles.findSingle('id', row.roleId)?.rank ?? 0,
+        selector: (row) => ArrayLibrary.findSingle(userRoles, 'id', row.roleId)?.rank ?? 0,
         sortable: true,
         cell: (row) => <ComponentThemeBadgeUserRole userRoleId={row.roleId} />,
       },
@@ -236,7 +237,7 @@ export default function PageUserList() {
       },
       {
         name: t('status'),
-        selector: (row) => status.findSingle('id', row.statusId)?.rank ?? 0,
+        selector: (row) => ArrayLibrary.findSingle(status, 'id', row.statusId)?.rank ?? 0,
         sortable: true,
         cell: (row) => <ComponentThemeBadgeStatus statusId={row.statusId} />,
       },
@@ -270,11 +271,11 @@ export default function PageUserList() {
             button: true,
             width: '70px',
             cell: (row) => {
-              const sessionUserRole = userRoles.findSingle(
+              const sessionUserRole = ArrayLibrary.findSingle(userRoles, 
                 'id',
                 sessionAuth?.user.roleId
               );
-              const rowUserRole = userRoles.findSingle('id', row.roleId);
+              const rowUserRole = ArrayLibrary.findSingle(userRoles, 'id', row.roleId);
               return sessionUserRole &&
                 rowUserRole &&
                 rowUserRole.rank < sessionUserRole.rank ? (
@@ -294,11 +295,11 @@ export default function PageUserList() {
             button: true,
             width: '70px',
             cell: (row) => {
-              const sessionUserRole = userRoles.findSingle(
+              const sessionUserRole = ArrayLibrary.findSingle(userRoles, 
                 'id',
                 sessionAuth?.user.roleId
               );
-              const rowUserRole = userRoles.findSingle('id', row.roleId);
+              const rowUserRole = ArrayLibrary.findSingle(userRoles, 'id', row.roleId);
               return sessionUserRole &&
                 rowUserRole &&
                 rowUserRole.rank < sessionUserRole.rank ? (
@@ -315,7 +316,7 @@ export default function PageUserList() {
     ];
   };
 
-  const selectedItem = state.items.findSingle('_id', state.selectedItemId);
+  const selectedItem = ArrayLibrary.findSingle(state.items, '_id', state.selectedItemId);
 
   return isPageLoading ? null : (
     <div className="page-user">

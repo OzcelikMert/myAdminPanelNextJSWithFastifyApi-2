@@ -22,6 +22,7 @@ import { setIsPageLoadingState } from '@redux/features/pageSlice';
 import { SortUtil } from '@utils/sort.util';
 import { useDidMount, useEffectAfterDidMount } from '@library/react/hooks';
 import { useToast } from 'hooks/toast';
+import { ArrayLibrary } from '@library/variable/array';
 
 type IPageState = {
   items: IComponentGetResultService[];
@@ -106,7 +107,7 @@ export default function PageComponentList() {
   };
 
   const onDelete = async (_id: string) => {
-    const item = items.findSingle('_id', _id);
+    const item = ArrayLibrary.findSingle(items, '_id', _id);
     if (item) {
       const result = await Swal.fire({
         title: t('deleteAction'),

@@ -1,3 +1,4 @@
+import { StringLibrary } from '@library/variable/string';
 import { omit } from 'lodash';
 import React from 'react';
 
@@ -36,7 +37,7 @@ export type IComponentInputProps = {
 
 const ComponentInput = React.memo(
   React.forwardRef<any, IComponentInputProps>((props, ref) => {
-    const idRef = React.useRef<string>(String.createId());
+    const idRef = React.useRef<string>(StringLibrary.createId());
 
     return (
       <div className="theme-input">

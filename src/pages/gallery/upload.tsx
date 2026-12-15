@@ -10,6 +10,7 @@ import { useDidMount, useEffectAfterDidMount } from '@library/react/hooks';
 import ComponentPageGalleryUploadUploadings from '@components/pages/gallery/upload/uploadings';
 import ComponentPageGalleryUploadContainer from '@components/pages/gallery/upload/container';
 import { useToast } from '@hooks/toast';
+import { StringLibrary } from '@library/variable/string';
 
 export enum UploadingFileStatus {
   Pending,
@@ -187,7 +188,7 @@ export default function PageGalleryUpload(props: IPageGalleryUploadProps) {
         const file = files[i];
         const hasError = file.size > maxFileSize;
         newUploadingFiles.push({
-          id: String.createId(),
+          id: StringLibrary.createId(),
           file: file,
           progressValue: hasError ? 100 : 0,
           isUploadable: !hasError,

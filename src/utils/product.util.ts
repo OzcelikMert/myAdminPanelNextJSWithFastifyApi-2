@@ -2,9 +2,10 @@ import { IPostECommercePricingModel } from 'types/models/post.model';
 import { ProductTypeId } from '@constants/productTypes';
 import { CurrencyId, currencyTypes } from '@constants/currencyTypes';
 import { IPostGetManyResultService } from 'types/services/post.service';
+import { ArrayLibrary } from '@library/variable/array';
 
 const getCurrencyType = (currencyId: CurrencyId = CurrencyId.TurkishLira) => {
-  return currencyTypes.findSingle('id', currencyId);
+  return ArrayLibrary.findSingle(currencyTypes, 'id', currencyId);
 };
 
 const getPricingDefault = (item: IPostGetManyResultService) => {

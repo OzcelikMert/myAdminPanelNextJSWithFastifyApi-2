@@ -5,7 +5,7 @@ import { useAppSelector } from '@redux/hooks';
 import { Modal } from 'react-bootstrap';
 import { useEffectAfterDidMount } from '@library/react/hooks';
 import { IComponentElementModel } from 'types/models/component.model';
-import { ElementTypeId, elementTypes } from '@constants/elementTypes';
+import { ElementTypeId } from '@constants/elementTypes';
 import { useForm } from 'react-hook-form';
 import ComponentThemeForm from '@components/theme/form';
 import ComponentThemeFormInputSelect from '@components/theme/form/inputs/select';

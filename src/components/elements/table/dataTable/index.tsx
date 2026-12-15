@@ -13,6 +13,7 @@ import ComponentToolTip from '@components/elements/tooltip';
 import { cloneDeepWith } from 'lodash';
 import ComponentInputCheckbox from '@components/elements/inputs/checkbox';
 import ComponentInput from '@components/elements/inputs/input';
+import { ArrayLibrary } from '@library/variable/array';
 
 export type IComponentDataTableColumn<T> = {
   isSearchable?: boolean;
@@ -111,7 +112,7 @@ const ComponentDataTable = React.memo(<T,>(props: IComponentProps<T>) => {
     items: props.data,
     showingItems: props.data,
     activeFilterButtonIndex:
-      props.filterButtons?.indexOfKey('isDefault', true) ?? 0,
+      (props.filterButtons == null ? undefined : ArrayLibrary.indexOfKey(props.filterButtons, 'isDefault', true)) ?? 0,
     selectedItems: props.selectedItemsAtInit ?? initialState.selectedItems,
   });
   const [isLoading, setIsLoading] = useState<boolean>(true);
@@ -200,7 +201,7 @@ const ComponentDataTable = React.memo(<T,>(props: IComponentProps<T>) => {
   };
 
   const onSelect = (item: T, remove: boolean = true) => {
-    const findIndex = state.selectedItems.indexOfKey('', item);
+    const findIndex = ArrayLibrary.indexOfKey(state.selectedItems, '', item);
     let newSelectedItems = state.selectedItems;
 
     if (findIndex > -1) {
@@ -233,7 +234,7 @@ const ComponentDataTable = React.memo(<T,>(props: IComponentProps<T>) => {
     // Find Searched Items for Showing Items
     let searchedItems = state.items;
     if (searchKey.length > 0) {
-      const searchableColumns = props.columns.findMulti('isSearchable', true);
+      const searchableColumns = ArrayLibrary.findMulti(props.columns, 'isSearchable', true);
       if (searchableColumns) {
         searchedItems = state.items.filter((item) => {
           const selectors: any[] = [];

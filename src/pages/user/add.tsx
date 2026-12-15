@@ -38,6 +38,8 @@ import { IActionWithPayload } from 'types/hooks';
 import { useToast } from '@hooks/toast';
 import ComponentThemeTabs from '@components/theme/tabs';
 import ComponentThemeTab from '@components/theme/tabs/tab';
+import { ArrayLibrary } from '@library/variable/array';
+import { DateLibrary } from '@library/variable/date';
 
 export type IPageUserAddState = {
   mainTabActiveKey: string;
@@ -142,7 +144,7 @@ export default function PageUserAdd() {
     defaultValues: {
       ...initialFormState,
       _id: queries._id ?? '',
-      banDateEnd: new Date().getStringWithMask(DateMask.DATE),
+      banDateEnd: DateLibrary.getStringWithMask(new Date(), DateMask.DATE),
     },
     resolver: zodResolver(queries._id ? UserSchema.putWithId : UserSchema.post),
   });
@@ -229,7 +231,7 @@ export default function PageUserAdd() {
   };
 
   const getRoles = () => {
-    const findUserRole = userRoles.findSingle('id', sessionAuth?.user.roleId);
+    const findUserRole = ArrayLibrary.findSingle(userRoles, 'id', sessionAuth?.user.roleId);
     dispatch({
       type: ActionTypes.SET_USER_ROLES,
       payload: SelectUtil.getUserRoles(
@@ -281,13 +283,13 @@ export default function PageUserAdd() {
 
     const filteredPermissionGroups: IPermissionGroup[] = [];
     filteredPermissions.forEach((perm) => {
-      const foundPermissionGroup = permissionGroups.findSingle(
+      const foundPermissionGroup = ArrayLibrary.findSingle(permissionGroups, 
         'id',
         perm.groupId
       );
       if (
         foundPermissionGroup &&
-        !filteredPermissionGroups.findSingle('id', perm.groupId)
+        !ArrayLibrary.findSingle(filteredPermissionGroups, 'id', perm.groupId)
       ) {
         filteredPermissionGroups.push(foundPermissionGroup);
       }
@@ -353,7 +355,7 @@ export default function PageUserAdd() {
   };
 
   const formValues = form.getValues();
-  const userRole = userRoles.findSingle('id', formValues.roleId);
+  const userRole = ArrayLibrary.findSingle(userRoles, 'id', formValues.roleId);
 
   return isPageLoading ? null : (
     <div className="page-settings page-user">

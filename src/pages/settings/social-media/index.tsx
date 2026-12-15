@@ -22,6 +22,8 @@ import ComponentPageSettingsSocialMediaItem from '@components/pages/settings/soc
 import ComponentPageSettingsSocialMediaEditModal from '@components/pages/settings/social-media/editModal';
 import { IActionWithPayload } from 'types/hooks';
 import { useToast } from '@hooks/toast';
+import { ArrayLibrary } from '@library/variable/array';
+import { StringLibrary } from '@library/variable/string';
 
 type IPageState = {
   items: ISettingSocialMediaModel[];
@@ -163,10 +165,10 @@ export default function PageSettingsSocialMedia() {
   };
 
   const onCreate = () => {
-    const _id = String.createId();
+    const _id = StringLibrary.createId();
     const newSocialMedia = form.getValues().socialMedia;
     newSocialMedia.push({
-      _id: String.createId(),
+      _id: StringLibrary.createId(),
       key: '',
       url: '',
       title: '',
@@ -178,7 +180,7 @@ export default function PageSettingsSocialMedia() {
 
   const onAccept = async (newItem: ISettingSocialMediaModel) => {
     const newSocialMedia = form.getValues().socialMedia;
-    const index = newSocialMedia.indexOfKey('_id', state.selectedItemId);
+    const index = ArrayLibrary.indexOfKey(newSocialMedia, '_id', state.selectedItemId);
     if (index > -1) {
       form.setValue(`socialMedia.${index}`, newItem);
       form.trigger(`socialMedia.${index}`);
@@ -194,7 +196,7 @@ export default function PageSettingsSocialMedia() {
 
   const onDelete = async (_id: string) => {
     const newSocialMedia = form.getValues().socialMedia;
-    const index = newSocialMedia.indexOfKey('_id', _id);
+    const index = ArrayLibrary.indexOfKey(newSocialMedia, '_id', _id);
     const result = await Swal.fire({
       title: t('deleteAction'),
       html: t('deleteItemQuestionWithItemName', [newSocialMedia[index].key]),
@@ -212,7 +214,7 @@ export default function PageSettingsSocialMedia() {
   };
 
   const formValues = form.getValues();
-  const selectedItem = formValues.socialMedia.findSingle(
+  const selectedItem = ArrayLibrary.findSingle(formValues.socialMedia, 
     '_id',
     state.selectedItemId
   );

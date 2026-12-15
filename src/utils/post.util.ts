@@ -6,6 +6,7 @@ import { PathUtil } from '@utils/path.util';
 import { PostEndPoint } from '@constants/endPoints/post.endPoint';
 import { IBreadCrumbData } from '@redux/features/breadCrumbSlice';
 import { PostSchema } from 'schemas/post.schema';
+import { ArrayLibrary } from '@library/variable/array';
 
 const getPagePath = (postTypeId: PostTypeId) => {
   let pagePath = '';
@@ -31,7 +32,7 @@ const getPageTitles = (params: IPostGetPageTitleParamUtil) => {
   let titles: IBreadCrumbData[] = [
     {
       title: params.t(
-        postTypes.findSingle('id', params.postTypeId)?.langKey ?? '[noLangAdd]'
+        ArrayLibrary.findSingle(postTypes, 'id', params.postTypeId)?.langKey ?? '[noLangAdd]'
       ),
       url: getPagePath(params.postTypeId).LIST,
     },
@@ -40,7 +41,7 @@ const getPageTitles = (params: IPostGetPageTitleParamUtil) => {
   if (params.termTypeId) {
     titles.push({
       title: params.t(
-        postTermTypes.findSingle('id', params.termTypeId)?.langKey ??
+        ArrayLibrary.findSingle(postTermTypes, 'id', params.termTypeId)?.langKey ??
           '[noLangAdd]'
       ),
       url: getPagePath(params.postTypeId).TERM_WITH(params.termTypeId).LIST,

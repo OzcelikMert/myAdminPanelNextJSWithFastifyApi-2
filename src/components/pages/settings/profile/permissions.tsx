@@ -6,6 +6,7 @@ import { permissionGroups } from '@constants/permissionGroups';
 import { IPermissionGroup } from 'types/constants/permissionGroups';
 import { IPermission } from 'types/constants/permissions';
 import ComponentFieldSet from '@components/elements/fieldSet';
+import { ArrayLibrary } from '@library/variable/array';
 
 const PermissionGroup = React.memo(
   (props: IPermissionGroup & { permissions: IPermission[] }) => {
@@ -45,13 +46,13 @@ type IComponentProps = {
 const ComponentPageProfilePermissions = React.memo((props: IComponentProps) => {
   const t = useAppSelector(selectTranslation);
 
-  const foundPermissions = permissions.findMulti('id', props.permissionId);
-  let foundPermissionGroups = permissionGroups.findMulti(
+  const foundPermissions = ArrayLibrary.findMulti(permissions, 'id', props.permissionId);
+  let foundPermissionGroups = ArrayLibrary.findMulti(permissionGroups, 
     'id',
     foundPermissions.map((permission) => permission.groupId)
   );
   foundPermissionGroups = foundPermissionGroups.filter(
-    (group, index) => foundPermissionGroups.indexOfKey('id', group.id) === index
+    (group, index) => ArrayLibrary.indexOfKey(foundPermissionGroups, 'id', group.id) === index
   );
 
   return (
@@ -62,11 +63,11 @@ const ComponentPageProfilePermissions = React.memo((props: IComponentProps) => {
             {t('permissions')}
           </h6>
           <div className="row">
-            {foundPermissionGroups.orderBy('rank', 'asc').map((group) => (
+            {ArrayLibrary.orderBy(foundPermissionGroups, 'rank', 'asc').map((group) => (
               <PermissionGroup
                 key={`permission-group-${group.id}`}
                 {...group}
-                permissions={foundPermissions.findMulti('groupId', group.id)}
+                permissions={ArrayLibrary.findMulti(foundPermissions, 'groupId', group.id)}
               />
             ))}
           </div>

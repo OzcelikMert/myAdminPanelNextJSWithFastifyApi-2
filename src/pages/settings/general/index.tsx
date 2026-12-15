@@ -31,6 +31,7 @@ import ComponentThemeTabs from '@components/theme/tabs';
 import ComponentThemeTab from '@components/theme/tabs/tab';
 import Swal from 'sweetalert2';
 import { CacheService } from '@services/cache.service';
+import { ArrayLibrary } from '@library/variable/array';
 
 export type IPageSettingsGeneralState = {
   panelLanguages: IComponentInputSelectData[];
@@ -223,7 +224,7 @@ export default function PageSettingsGeneral() {
     }
 
     if (params.panelLangId != LocalStorageUtil.getLanguageId()) {
-      const panelLanguage = panelLanguages.findSingle('id', params.panelLangId);
+      const panelLanguage = ArrayLibrary.findSingle(panelLanguages, 'id', params.panelLangId);
       if (panelLanguage) {
         LocalStorageUtil.setLanguageId(params.panelLangId);
         window.location.reload();

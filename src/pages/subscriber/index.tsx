@@ -18,6 +18,7 @@ import { SortUtil } from '@utils/sort.util';
 import { setIsPageLoadingState } from '@redux/features/pageSlice';
 import { useDidMount, useEffectAfterDidMount } from '@library/react/hooks';
 import { useToast } from '@hooks/toast';
+import { ArrayLibrary } from '@library/variable/array';
 
 type IPageState = {
   items: ISubscriberGetResultService[];
@@ -148,7 +149,7 @@ export default function PageSubscribers() {
   };
 
   const getToggleMenuItems = (): IComponentTableToggleMenuItem[] => {
-    return status.findMulti('id', [StatusId.Deleted]).map((item) => ({
+    return ArrayLibrary.findMulti(status, 'id', [StatusId.Deleted]).map((item) => ({
       label: t(item.langKey),
       value: item.id,
       icon: getStatusIcon(item.id),

@@ -1,3 +1,4 @@
+import { StringLibrary } from '@library/variable/string';
 import { omit } from 'lodash';
 import React from 'react';
 
@@ -12,7 +13,7 @@ export type IComponentInputSwitchProps = {
 
 const ComponentInputSwitch = React.memo(
   React.forwardRef<any, IComponentInputSwitchProps>((props, ref) => {
-    const idRef = React.useRef<string>(String.createId());
+    const idRef = React.useRef<string>(StringLibrary.createId());
     const inputProps = omit(props, 'hasAnError', 'errorText');
 
     return (

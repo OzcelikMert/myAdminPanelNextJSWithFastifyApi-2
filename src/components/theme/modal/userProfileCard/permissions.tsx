@@ -7,6 +7,7 @@ import { useAppSelector } from '@redux/hooks';
 import { selectTranslation } from '@redux/features/translationSlice';
 import ComponentFieldSet from '@components/elements/fieldSet';
 import React from 'react';
+import { ArrayLibrary } from '@library/variable/array';
 
 const PermissionGroup = React.memo(
   (props: IPermissionGroup & { permissions: IPermission[] }) => {
@@ -49,17 +50,17 @@ const ComponentThemeUserProfileCardPermissions = React.memo(
   (props: IComponentProps) => {
     const t = useAppSelector(selectTranslation);
 
-    const foundPermissions = permissions.findMulti(
+    const foundPermissions = ArrayLibrary.findMulti(permissions, 
       'id',
       props.userInfo.permissions
     );
-    let foundPermissionGroups = permissionGroups.findMulti(
+    let foundPermissionGroups = ArrayLibrary.findMulti(permissionGroups, 
       'id',
       foundPermissions.map((permission) => permission.groupId)
     );
     foundPermissionGroups = foundPermissionGroups.filter(
       (group, index) =>
-        foundPermissionGroups.indexOfKey('id', group.id) === index
+        ArrayLibrary.indexOfKey(foundPermissionGroups, 'id', group.id) === index
     );
 
     return (
@@ -68,11 +69,11 @@ const ComponentThemeUserProfileCardPermissions = React.memo(
           {t('permissions')}
         </h6>
         <div className="row">
-          {foundPermissionGroups.orderBy('rank', 'asc').map((group) => (
+          {ArrayLibrary.orderBy(foundPermissionGroups, 'rank', 'asc').map((group) => (
             <PermissionGroup
               key={`permission-group-${group.id}`}
               {...group}
-              permissions={foundPermissions.findMulti('groupId', group.id)}
+              permissions={ArrayLibrary.findMulti(foundPermissions, 'groupId', group.id)}
             />
           ))}
         </div>

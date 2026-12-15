@@ -40,6 +40,7 @@ import { useDidMount, useEffectAfterDidMount } from '@library/react/hooks';
 import ComponentThemeWebsiteLinkPost from '@components/theme/websiteLink/post';
 import { IActionWithPayload } from 'types/hooks';
 import { useToast } from '@hooks/toast';
+import { ArrayLibrary } from '@library/variable/array';
 
 type IPageState = {
   typeId: PostTypeId;
@@ -294,7 +295,7 @@ export default function PagePostList() {
 
     if (serviceResult.status) {
       const newItems = state.items;
-      const newItem = newItems.findSingle('_id', state.selectedItemId);
+      const newItem = ArrayLibrary.findSingle(newItems, '_id', state.selectedItemId);
       if (newItem) {
         newItem.rank = rank;
       }
@@ -340,8 +341,7 @@ export default function PagePostList() {
   };
 
   const getToggleMenuItems = (): IComponentTableToggleMenuItem[] => {
-    return status
-      .findMulti('id', [StatusId.Active, StatusId.InProgress, StatusId.Deleted])
+    return ArrayLibrary.findMulti(status, 'id', [StatusId.Active, StatusId.InProgress, StatusId.Deleted])
       .map((item) => ({
         label: t(item.langKey),
         value: item.id,
@@ -354,22 +354,22 @@ export default function PagePostList() {
   >[] => {
     return [
       {
-        title: `${t('list')} (${state.items.findMulti('statusId', StatusId.Deleted, false).length})`,
+        title: `${t('list')} (${ArrayLibrary.findMulti(state.items, 'statusId', StatusId.Deleted, false).length})`,
         className: 'btn-gradient-success',
         icon: 'mdi mdi-view-list',
         isDefault: true,
         onFilter: (items) => {
           dispatch({ type: ActionTypes.SET_LIST_MODE, payload: 'list' });
-          return items.findMulti('statusId', StatusId.Deleted, false);
+          return ArrayLibrary.findMulti(items, 'statusId', StatusId.Deleted, false);
         },
       },
       {
-        title: `${t('trash')} (${state.items.findMulti('statusId', StatusId.Deleted).length})`,
+        title: `${t('trash')} (${ArrayLibrary.findMulti(state.items, 'statusId', StatusId.Deleted).length})`,
         className: 'btn-gradient-danger',
         icon: 'mdi mdi-delete',
         onFilter: (items) => {
           dispatch({ type: ActionTypes.SET_LIST_MODE, payload: 'deleted' });
-          return items.findMulti('statusId', StatusId.Deleted);
+          return ArrayLibrary.findMulti(items, 'statusId', StatusId.Deleted);
         },
       },
     ];
@@ -505,7 +505,7 @@ export default function PagePostList() {
             name: t('pageType'),
             selector: (row) =>
               t(
-                pageTypes.findSingle(
+                ArrayLibrary.findSingle(pageTypes, 
                   'id',
                   row.pageTypeId ? row.pageTypeId : PageTypeId.Default
                 )?.langKey ?? '[noLangAdd]'
@@ -610,7 +610,7 @@ export default function PagePostList() {
     sessionAuth!.user.roleId,
     UserRoleId.SuperAdmin
   );
-  const item = state.items.findSingle('_id', state.selectedItemId);
+  const item = ArrayLibrary.findSingle(state.items, '_id', state.selectedItemId);
   return isPageLoading ? null : (
     <div className="page-post">
       <ComponentThemeModalUpdateItemRank

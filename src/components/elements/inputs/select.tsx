@@ -1,6 +1,5 @@
-import React from 'react';
-import Select, { ActionMeta } from 'react-select';
-import { StateManagerProps } from 'react-select/dist/declarations/src/useStateManager';
+import React from "react";
+import Select, { type ActionMeta, type Props } from "react-select";
 
 export type IComponentInputSelectData<T = any> = {
   label: string;
@@ -14,13 +13,13 @@ export type IComponentInputSelectProps<T = any> = {
   hasAnError?: boolean;
   errorText?: string;
   onChange?: (newValue: T[] | T, action: ActionMeta<T>) => void;
-} & Omit<StateManagerProps<T>, 'onChange' | 'options'>;
+} & Omit<Props<T>, "onChange" | "options">;
 
 const ComponentInputSelect = React.memo(
   React.forwardRef<any, IComponentInputSelectProps>((props, ref) => {
     const onChange = (
       newValue: IComponentInputSelectData | IComponentInputSelectData[],
-      action: any
+      action: any,
     ) => {
       if (props.onChange) {
         let customNewValue;
@@ -36,11 +35,9 @@ const ComponentInputSelect = React.memo(
     };
 
     return (
-      <div
-        className={`theme-input static ${props.mainDivCustomClassName ?? ''}`}
-      >
+      <div className={`theme-input static ${props.mainDivCustomClassName ?? ""}`}>
         <span className="label">{props.title}</span>
-        <label className={`field ${props.hasAnError ? 'error' : ''}`}>
+        <label className={`field ${props.hasAnError ? "error" : ""}`}>
           <Select
             className="custom-select"
             classNamePrefix="custom-select"
@@ -49,12 +46,10 @@ const ComponentInputSelect = React.memo(
             onChange={(newValue, action) => onChange(newValue, action)}
           />
         </label>
-        {props.hasAnError ? (
-          <div className="error-text">{props.errorText}</div>
-        ) : null}
+        {props.hasAnError ? <div className="error-text">{props.errorText}</div> : null}
       </div>
     );
-  })
+  }),
 );
 
 export default ComponentInputSelect;

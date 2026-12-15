@@ -3,6 +3,7 @@ import { status, StatusId } from '@constants/status';
 import ComponentToolTip from '@components/elements/tooltip';
 import { useAppSelector } from '@redux/hooks';
 import { selectTranslation } from '@redux/features/translationSlice';
+import { ArrayLibrary } from '@library/variable/array';
 
 export function getStatusColor(statusId: number): string {
   let className = ``;
@@ -60,7 +61,7 @@ const ComponentThemeBadgeStatus = React.memo((props: IComponentProps) => {
   const t = useAppSelector(selectTranslation);
 
   const langKey =
-    status.findSingle('id', props.statusId)?.langKey ?? '[noLangAdd]';
+    ArrayLibrary.findSingle(status, 'id', props.statusId)?.langKey ?? '[noLangAdd]';
 
   return (
     <ComponentToolTip

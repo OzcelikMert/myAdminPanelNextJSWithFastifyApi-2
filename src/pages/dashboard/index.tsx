@@ -31,6 +31,7 @@ import ComponentThemeWebsiteLinkPost from '@components/theme/websiteLink/post';
 import { IActionWithPayload } from 'types/hooks';
 import { ApiEndPoints } from '@constants/apiEndPoints';
 import { ApiResult } from '@library/api/result';
+import { ArrayLibrary } from '@library/variable/array';
 
 export type IPageDashboardState = {
   lastPosts: IPostGetManyResultService[];
@@ -317,7 +318,7 @@ export default function PageDashboard() {
             className={`badge badge-gradient-primary cursor-pointer`}
           >
             {t(
-              postTypes.findSingle('id', row.typeId)?.langKey ?? '[noLangAdd]'
+              ArrayLibrary.findSingle(postTypes, 'id', row.typeId)?.langKey ?? '[noLangAdd]'
             )}
           </label>
         ),

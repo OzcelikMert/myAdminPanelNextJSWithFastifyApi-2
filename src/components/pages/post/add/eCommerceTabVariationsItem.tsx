@@ -23,6 +23,7 @@ import { useFormContext } from 'react-hook-form';
 import ComponentThemeToolTipFormFieldErrors from '@components/theme/tooltip/formFieldErrors';
 import ComponentThemeTab from '@components/theme/tabs/tab';
 import ComponentThemeTabs from '@components/theme/tabs';
+import { ArrayLibrary } from '@library/variable/array';
 
 type IComponentState = {
   tabKey: string;
@@ -75,21 +76,21 @@ const ComponentPagePostAddECommerceTabVariationsItem = React.memo(
                 <div className="col-md-11">
                   <div className="row">
                     {props.item.options.map((item, index) => {
-                      const attribute = props.selectedAttributes?.findSingle(
+                      const attribute = (props.selectedAttributes == null ? undefined : ArrayLibrary.findSingle(props.selectedAttributes, 
                         '_id',
                         item.attributeId
-                      );
+                      ));
                       if (!attribute) return null;
 
-                      const title = props.attributeTerms?.findSingle(
+                      const title = (props.attributeTerms == null ? undefined : ArrayLibrary.findSingle(props.attributeTerms, 
                         'value',
                         attribute.attributeTermId
-                      )?.label;
+                      ))?.label;
 
-                      const options = props.variationTerms?.findMulti(
+                      const options = (props.variationTerms == null ? undefined : ArrayLibrary.findMulti(props.variationTerms, 
                         'value',
                         attribute.variationTerms
-                      );
+                      ));
 
                       return (
                         <div className="col-md-3">

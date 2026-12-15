@@ -8,6 +8,7 @@ import PagePostTermAdd, {
   IPagePostTermAddState,
 } from '@pages/post/term/add';
 import { PostTypeId } from '@constants/postTypes';
+import { ArrayLibrary } from '@library/variable/array';
 
 type IComponentProps = {
   _id?: string;
@@ -22,7 +23,7 @@ type IComponentProps = {
 const ComponentThemeModalPostTerm = React.memo((props: IComponentProps) => {
   const t = useAppSelector(selectTranslation);
 
-  const selectedTerm = postTermTypes.findSingle('id', props.termTypeId);
+  const selectedTerm = ArrayLibrary.findSingle(postTermTypes, 'id', props.termTypeId);
 
   return (
     <Modal className="form-modal" size="xl" centered show={props.isShow}>

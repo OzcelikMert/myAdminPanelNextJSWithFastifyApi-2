@@ -6,6 +6,7 @@ import { Accordion } from 'react-bootstrap';
 import { IPagePostAddState } from '@pages/post/add';
 import ComponentPagePostAddECommerceTabAttributesItem from './eCommerceTabAttributesItem';
 import { useDidMount, useEffectAfterDidMount } from '@library/react/hooks';
+import { ArrayLibrary } from '@library/variable/array';
 
 type IComponentState = {
   accordionKey: string;
@@ -74,10 +75,10 @@ const ComponentPagePostAddECommerceTabAttributes = React.memo(
                   index={index}
                   attributeTerms={props.attributeTerms}
                   attributeTypes={props.attributeTypes}
-                  variationTerms={props.variationTerms?.findMulti(
+                  variationTerms={(props.variationTerms == null ? undefined : ArrayLibrary.findMulti(props.variationTerms, 
                     'parentId',
                     item.attributeTermId
-                  )}
+                  ))}
                   isSelected={accordionKey == item._id}
                   onClickDelete={(_id) => props.onClickDelete(_id)}
                   onClickAccordionToggle={(_id) => onClickAccordionToggle(_id)}

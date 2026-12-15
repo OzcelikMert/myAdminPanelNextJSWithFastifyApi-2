@@ -2,6 +2,7 @@ import React from 'react';
 import { ComponentTypeId, componentTypes } from '@constants/componentTypes';
 import { selectTranslation } from '@redux/features/translationSlice';
 import { useAppSelector } from '@redux/hooks';
+import { ArrayLibrary } from '@library/variable/array';
 
 export function getComponentTypeColor(typeId: ComponentTypeId): string {
   let className = ``;
@@ -30,7 +31,7 @@ const ComponentThemeBadgeComponentType = React.memo(
         className={`badge badge-gradient-${getComponentTypeColor(props.typeId)} text-start ${props.className ?? ''}`}
       >
         {t(
-          componentTypes.findSingle('id', props.typeId)?.langKey ??
+          ArrayLibrary.findSingle(componentTypes, 'id', props.typeId)?.langKey ??
             '[noLangAdd]'
         )}
       </label>

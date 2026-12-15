@@ -14,6 +14,7 @@ import {
   IPostGetResultServiceECommerceVariation,
 } from 'types/services/post.service';
 import { useFormContext } from 'react-hook-form';
+import { ArrayLibrary } from '@library/variable/array';
 
 type IComponentState = {
   accordionKey: string;
@@ -77,10 +78,10 @@ const ComponentPagePostAddECommerceTabVariations = React.memo(
           <h4>{t('default')}</h4>
           <div className="row">
             {props.defaultVariationOptions?.map((item, index) => {
-              const attribute = props.selectedAttributes?.findSingle(
+              const attribute = (props.selectedAttributes == null ? undefined : ArrayLibrary.findSingle(props.selectedAttributes, 
                 '_id',
                 item.attributeId
-              );
+              ));
               if (!attribute) return null;
 
               return (
@@ -89,15 +90,15 @@ const ComponentPagePostAddECommerceTabVariations = React.memo(
                     key={item._id}
                     name={`eCommerce.defaultVariationOptions.${index}.variationTermId`}
                     title={
-                      props.attributeTerms?.findSingle(
+                      (props.attributeTerms == null ? undefined : ArrayLibrary.findSingle(props.attributeTerms, 
                         'value',
                         attribute?.attributeTermId
-                      )?.label
+                      ))?.label
                     }
-                    options={props.variationTerms?.findMulti(
+                    options={(props.variationTerms == null ? undefined : ArrayLibrary.findMulti(props.variationTerms, 
                       'value',
                       attribute?.variationTerms
-                    )}
+                    ))}
                   />
                 </div>
               );

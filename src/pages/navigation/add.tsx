@@ -33,6 +33,7 @@ import { useToast } from '@hooks/toast';
 import ComponentThemeTabs from '@components/theme/tabs';
 import ComponentThemeTab from '@components/theme/tabs/tab';
 import ComponentThemeToolTipFormFieldErrors from '@components/theme/tooltip/formFieldErrors';
+import { ArrayLibrary } from '@library/variable/array';
 
 export type IPageNavigationAddState = {
   items: IComponentInputSelectData<string>[];
@@ -318,7 +319,7 @@ export default function PageNavigationAdd() {
         await navigatePage();
       } else {
         if (
-          (state.item?.alternates?.indexOfKey('langId', state.langId) ?? -1) < 0
+          ((state.item?.alternates == null ? undefined : ArrayLibrary.indexOfKey(state.item?.alternates, 'langId', state.langId)) ?? -1) < 0
         ) {
           const newItem: IPageNavigationAddState['item'] = {
             ...state.item!,

@@ -37,6 +37,8 @@ import { IActionWithPayload } from 'types/hooks';
 import { useToast } from 'hooks/toast';
 import ComponentThemeTabs from '@components/theme/tabs';
 import ComponentThemeTab from '@components/theme/tabs/tab';
+import { ArrayLibrary } from '@library/variable/array';
+import { StringLibrary } from '@library/variable/string';
 
 export type IPageComponentAddState = {
   elementTypes: IComponentInputSelectData<ElementTypeId>[];
@@ -299,7 +301,7 @@ export default function PageComponentAdd() {
           elements:
             state.item?.elements.map((element) => {
               if (
-                (element.alternates?.indexOfKey('langId', state.langId) ?? -1) <
+                ((element.alternates == null ? undefined : ArrayLibrary.indexOfKey(element.alternates, 'langId', state.langId)) ?? -1) <
                 0
               ) {
                 element.alternates = [
@@ -319,7 +321,7 @@ export default function PageComponentAdd() {
 
   const onCreateElement = () => {
     const formValues = form.getValues();
-    const _id = String.createId();
+    const _id = StringLibrary.createId();
     const newElements = [
       ...formValues.elements,
       {
@@ -340,7 +342,7 @@ export default function PageComponentAdd() {
 
   const onAccept = async (newElement: IComponentElementModel) => {
     const newElements = form.getValues().elements;
-    const foundIndex = newElements.indexOfKey('_id', state.selectedElementId);
+    const foundIndex = ArrayLibrary.indexOfKey(newElements, '_id', state.selectedElementId);
     if (foundIndex > -1) {
       form.setValue(`elements.${foundIndex}`, newElement);
       form.trigger(`elements.${foundIndex}`);
@@ -359,7 +361,7 @@ export default function PageComponentAdd() {
 
   const onDelete = async (_id: string) => {
     const newElements = form.getValues().elements;
-    const index = newElements.indexOfKey('_id', _id);
+    const index = ArrayLibrary.indexOfKey(newElements, '_id', _id);
     if (index > -1) {
       const result = await Swal.fire({
         title: t('deleteAction'),
@@ -379,7 +381,7 @@ export default function PageComponentAdd() {
   };
 
   const formValues = form.getValues();
-  const selectedElement = formValues.elements.findSingle(
+  const selectedElement = ArrayLibrary.findSingle(formValues.elements, 
     '_id',
     state.selectedElementId
   );

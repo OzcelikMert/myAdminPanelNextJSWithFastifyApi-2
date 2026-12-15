@@ -26,6 +26,7 @@ import { setIsPageLoadingState } from '@redux/features/pageSlice';
 import { useDidMount, useEffectAfterDidMount } from '@library/react/hooks';
 import { IActionWithPayload } from 'types/hooks';
 import { useToast } from '@hooks/toast';
+import { ArrayLibrary } from '@library/variable/array';
 
 type IPageState = {
   items: INavigationGetResultService[];
@@ -227,7 +228,7 @@ export default function PageNavigationList() {
 
     if (serviceResult.status) {
       const newItems = state.items;
-      const newItem = newItems.findSingle('_id', state.selectedItemId);
+      const newItem = ArrayLibrary.findSingle(newItems, '_id', state.selectedItemId);
       if (newItem) {
         newItem.rank = rank;
       }
@@ -260,8 +261,7 @@ export default function PageNavigationList() {
   };
 
   const getToggleMenuItems = (): IComponentTableToggleMenuItem[] => {
-    return status
-      .findMulti('id', [StatusId.Active, StatusId.InProgress, StatusId.Deleted])
+    return ArrayLibrary.findMulti(status, 'id', [StatusId.Active, StatusId.InProgress, StatusId.Deleted])
       .map((item) => ({
         label: t(item.langKey),
         value: item.id,
@@ -274,22 +274,22 @@ export default function PageNavigationList() {
   >[] => {
     return [
       {
-        title: `${t('list')} (${state.items.findMulti('statusId', StatusId.Deleted, false).length})`,
+        title: `${t('list')} (${ArrayLibrary.findMulti(state.items, 'statusId', StatusId.Deleted, false).length})`,
         className: 'btn-gradient-success',
         icon: 'mdi mdi-view-list',
         isDefault: true,
         onFilter: (items) => {
           dispatch({ type: ActionTypes.SET_LIST_MODE, payload: 'list' });
-          return items.findMulti('statusId', StatusId.Deleted, false);
+          return ArrayLibrary.findMulti(items, 'statusId', StatusId.Deleted, false);
         },
       },
       {
-        title: `${t('trash')} (${state.items.findMulti('statusId', StatusId.Deleted).length})`,
+        title: `${t('trash')} (${ArrayLibrary.findMulti(state.items, 'statusId', StatusId.Deleted).length})`,
         className: 'btn-gradient-danger',
         icon: 'mdi mdi-delete',
         onFilter: (items) => {
           dispatch({ type: ActionTypes.SET_LIST_MODE, payload: 'deleted' });
-          return items.findMulti('statusId', StatusId.Deleted);
+          return ArrayLibrary.findMulti(items, 'statusId', StatusId.Deleted);
         },
       },
     ];
@@ -389,7 +389,7 @@ export default function PageNavigationList() {
     ];
   };
 
-  const selectedItem = state.items.findSingle('_id', state.selectedItemId);
+  const selectedItem = ArrayLibrary.findSingle(state.items, '_id', state.selectedItemId);
 
   return isPageLoading ? null : (
     <div className="page-navigation">
