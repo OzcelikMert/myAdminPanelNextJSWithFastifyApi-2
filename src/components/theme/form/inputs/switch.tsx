@@ -7,7 +7,6 @@ import React from 'react';
 import {
   Controller,
   Control,
-  FieldError,
   useFormContext,
 } from 'react-hook-form';
 import { useAppSelector } from '@redux/hooks';

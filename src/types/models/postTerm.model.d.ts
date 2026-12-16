@@ -11,7 +11,7 @@ export interface IPostTermModel {
   authorId: string;
   lastAuthorId: string;
   rank: number;
-  contents: IPostTermContentModel;
+  contents: IPostTermContentModel[];
   updatedAt?: string;
   createdAt?: string;
 }

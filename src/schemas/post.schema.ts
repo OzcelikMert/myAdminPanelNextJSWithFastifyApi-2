@@ -30,7 +30,7 @@ const schemaECommercePricing = object({
 
 const schemaECommerceAttribute = object({
   _id: string().optional(),
-  typeId: z.nativeEnum(AttributeTypeId),
+  typeId: z.enum(AttributeTypeId),
   attributeTermId: string().min(1),
   variationTerms: array(string().min(1)).min(1),
 });
@@ -43,8 +43,8 @@ const schemaECommerceVariationOption = object({
 
 const schemaECommerceVariationProduct = object({
   _id: string().min(1),
-  statusId: z.nativeEnum(StatusId),
-  contents: object({
+  statusId: z.enum(StatusId),
+  contents: array(object({
     langId: string().min(1),
     title: string().min(3),
     icon: string().optional(),
@@ -52,7 +52,7 @@ const schemaECommerceVariationProduct = object({
     url: string().optional(),
     content: string().optional(),
     shortContent: string().optional(),
-  }),
+  })),
   eCommerce: object({
     images: array(string().min(1)).default([]),
     pricing: schemaECommercePricing,
@@ -69,7 +69,7 @@ const schemaECommerceVariation = object({
 });
 
 const schemaECommerce = object({
-  typeId: z.nativeEnum(ProductTypeId),
+  typeId: z.enum(ProductTypeId),
   images: array(string().min(1)).default([]),
   pricing: schemaECommercePricing.optional(),
   inventory: schemaECommerceInventory.optional(),
@@ -102,23 +102,23 @@ const schemaContent = object({
 });
 
 const schemaProduct = object({
-  statusId: z.nativeEnum(StatusId),
+  statusId: z.enum(StatusId),
   categories: array(string().min(1)).default([]),
-  typeId: z.nativeEnum(PostTypeId),
+  typeId: z.enum(PostTypeId),
   tags: array(string().min(1)).default([]),
   authors: array(string().min(1)).optional(),
   dateStart: string().optional(),
   rank: number().min(0),
   isFixed: boolean().default(false),
-  contents: schemaContent,
+  contents: array(schemaContent),
   similarItems: array(string().min(1)).optional(),
   eCommerce: schemaECommerce,
 });
 
 const schema = object({
-  typeId: z.nativeEnum(PostTypeId),
-  statusId: z.nativeEnum(StatusId),
-  pageTypeId: z.nativeEnum(PageTypeId).optional(),
+  typeId: z.enum(PostTypeId),
+  statusId: z.enum(StatusId),
+  pageTypeId: z.enum(PageTypeId).optional(),
   categories: array(string().min(1)).default([]),
   tags: array(string().min(1)).default([]),
   authors: array(string().min(1)).optional(),
@@ -126,7 +126,7 @@ const schema = object({
   rank: number().min(0),
   isFixed: boolean().default(false),
   isNoIndex: boolean().optional(),
-  contents: schemaContent,
+  contents: array(schemaContent),
   beforeAndAfter: schemaBeforeAndAfter.optional(),
   components: array(string().min(1)).optional(),
   similarItems: array(string().min(1)).optional(),

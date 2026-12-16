@@ -5,7 +5,6 @@ import ComponentThemeForm from '@components/theme/form';
 import ComponentThemeFormInput from '@components/theme/form/inputs/input';
 import { IPageProfileFormState } from '@pages/settings/profile';
 import { UseFormReturn } from 'react-hook-form';
-import { I18Util } from '@utils/i18.util';
 
 type IComponentProps = {
   form: UseFormReturn<IPageProfileFormState>;

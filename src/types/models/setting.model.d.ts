@@ -7,7 +7,7 @@ export interface ISettingModel {
   head?: string;
   script?: string;
   googleAnalyticURL?: string;
-  seoContents?: ISettingSeoContentModel;
+  seoContents?: ISettingSeoContentModel[];
   contact?: ISettingContactModel;
   contactForms?: ISettingContactFormModel[];
   socialMedia?: ISettingSocialMediaModel[];
@@ -59,7 +59,7 @@ export interface ISettingPathModel {
   title: string;
   key: string;
   path: string;
-  contents: ISettingPathContentModel;
+  contents: ISettingPathContentModel[];
 }
 
 export interface ISettingPathContentModel {

@@ -3,7 +3,7 @@ import { ApiErrorCodes } from '@library/api/errorCodes';
 import { EndPoints } from '@constants/endPoints';
 import { RouteUtil } from '@utils/route.util';
 import { useAppDispatch, useAppSelector } from '@redux/hooks';
-import React, { useState } from 'react';
+import React from 'react';
 import { setSessionAuthState } from '@redux/features/sessionSlice';
 import { useRouter } from 'next/router';
 import { useDidMount, useEffectAfterDidMount } from '@library/react/hooks';

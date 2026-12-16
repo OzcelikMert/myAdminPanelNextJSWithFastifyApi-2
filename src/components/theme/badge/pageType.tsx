@@ -1,4 +1,4 @@
-import React, { Component } from 'react';
+import React from 'react';
 import { PageTypeId, pageTypes } from '@constants/pageTypes';
 import { selectTranslation } from '@redux/features/translationSlice';
 import { useAppSelector } from '@redux/hooks';

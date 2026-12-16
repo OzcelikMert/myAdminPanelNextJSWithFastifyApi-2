@@ -11,16 +11,16 @@ const schemaElementContent = object({
 const schemaElement = object({
   _id: string().min(1),
   key: string().min(1),
-  typeId: z.nativeEnum(ElementTypeId),
+  typeId: z.enum(ElementTypeId),
   title: string().min(1),
   rank: number().min(0),
-  contents: schemaElementContent,
+  contents: array(schemaElementContent),
 });
 
 const schema = object({
   key: string().min(1),
   title: string().min(1),
-  typeId: z.nativeEnum(ComponentTypeId),
+  typeId: z.enum(ComponentTypeId),
   elements: array(schemaElement).min(1),
 });
 
@@ -28,7 +28,7 @@ const postSchema = schema;
 
 const putWithIdSchema = object({
   _id: string().min(1),
-}).merge(postSchema);
+}).extend(postSchema);
 
 export type IComponentPostSchema = z.infer<typeof postSchema>;
 export type IComponentPutWithIdSchema = z.infer<typeof putWithIdSchema>;

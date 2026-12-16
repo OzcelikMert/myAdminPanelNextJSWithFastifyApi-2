@@ -1,5 +1,5 @@
 import { ReactNode } from 'react';
-import { toast, Id, ToastOptions, ToastContent } from 'react-toastify';
+import { toast, Id, ToastOptions } from 'react-toastify';
 import React from 'react';
 
 const Content = React.memo(

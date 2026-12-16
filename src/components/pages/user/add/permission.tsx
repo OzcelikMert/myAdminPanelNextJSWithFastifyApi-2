@@ -2,9 +2,7 @@ import React from 'react';
 import { useAppSelector } from '@redux/hooks';
 import { selectTranslation } from '@redux/features/translationSlice';
 import { IPermission } from 'types/constants/permissions';
-import { PermissionId } from '@constants/permissions';
 import ComponentThemeFormInputCheckbox from '@components/theme/form/inputs/checkbox';
-import ComponentThemeFormInputSwitch from '@components/theme/form/inputs/switch';
 
 type IComponentProps = {
   item: IPermission;

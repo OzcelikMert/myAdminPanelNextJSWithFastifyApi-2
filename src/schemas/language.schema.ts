@@ -7,7 +7,7 @@ const schema = object({
   image: string().min(1),
   shortKey: string().min(1),
   locale: string().min(1),
-  statusId: z.nativeEnum(StatusId),
+  statusId: z.enum(StatusId),
   rank: number().default(0),
   isDefault: boolean().default(false),
 });

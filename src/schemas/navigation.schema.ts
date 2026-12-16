@@ -9,22 +9,22 @@ const schemaContent = object({
 
 const schema = object({
   parentId: string().optional().default(''),
-  statusId: z.nativeEnum(StatusId),
+  statusId: z.enum(StatusId),
   rank: number().min(0),
   isPrimary: boolean().optional(),
   isSecondary: boolean().optional(),
-  contents: schemaContent,
+  contents: array(schemaContent),
 });
 
 const postSchema = schema;
 
 const putWithIdSchema = object({
   _id: string().min(1),
-}).merge(schema);
+}).extend(schema);
 
 const putStatusManySchema = object({
   _id: array(string().min(1)).min(1),
-  statusId: z.nativeEnum(StatusId),
+  statusId: z.enum(StatusId),
 });
 
 const putRankWithIdSchema = object({

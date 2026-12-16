@@ -8,11 +8,11 @@ import {
 import { IComponentElementModel } from 'types/models/component.model';
 import { PermissionUtil } from '@utils/permission.util';
 import { ComponentEndPointPermission } from '@constants/endPointPermissions/component.endPoint.permission';
-import { ElementTypeId, elementTypes } from '@constants/elementTypes';
+import { ElementTypeId } from '@constants/elementTypes';
 import { ComponentService } from '@services/component.service';
 import { EndPoints } from '@constants/endPoints';
 import { UserRoleId } from '@constants/userRoles';
-import { ComponentTypeId, componentTypes } from '@constants/componentTypes';
+import { ComponentTypeId } from '@constants/componentTypes';
 import { RouteUtil } from '@utils/route.util';
 import { useAppDispatch, useAppSelector } from '@redux/hooks';
 import { selectTranslation } from '@redux/features/translationSlice';

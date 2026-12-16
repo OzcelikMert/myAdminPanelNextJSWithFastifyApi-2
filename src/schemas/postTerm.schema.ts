@@ -13,24 +13,24 @@ const schemaContent = object({
 });
 
 const schema = object({
-  postTypeId: z.nativeEnum(PostTypeId),
-  typeId: z.nativeEnum(PostTermTypeId),
-  statusId: z.nativeEnum(StatusId),
+  postTypeId: z.enum(PostTypeId),
+  typeId: z.enum(PostTermTypeId),
+  statusId: z.enum(StatusId),
   parentId: string().optional(),
   rank: number().default(0),
-  contents: schemaContent,
+  contents: array(schemaContent),
 });
 
 const postSchema = schema;
 
 const putWithIdSchema = object({
   _id: string().min(1),
-}).merge(schema);
+}).extend(schema);
 
 const putStatusManySchema = object({
-  postTypeId: z.nativeEnum(PostTypeId),
-  typeId: z.nativeEnum(PostTermTypeId),
-  statusId: z.nativeEnum(StatusId),
+  postTypeId: z.enum(PostTypeId),
+  typeId: z.enum(PostTermTypeId),
+  statusId: z.enum(StatusId),
   _id: array(string().min(1)).min(1),
 });
 

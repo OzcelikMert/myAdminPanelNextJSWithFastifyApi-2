@@ -13,7 +13,7 @@ const schemaPath = object({
   key: string().min(1),
   title: string().min(1),
   path: string().min(1),
-  contents: schemaPathContent,
+  contents: array(schemaPathContent),
 });
 
 const schemaContactForm = object({
@@ -37,7 +37,7 @@ const schemaSocialMedia = object({
 });
 
 const schemaECommerce = object({
-  currencyId: z.nativeEnum(CurrencyId),
+  currencyId: z.enum(CurrencyId),
 });
 
 const schemaContact = object({
@@ -62,11 +62,11 @@ const putGeneralSchema = object({
   script: string().optional(),
   googleAnalyticURL: string().optional(),
   contact: schemaContact,
-  panelLangId: z.nativeEnum(PanelLanguageId),
+  panelLangId: z.enum(PanelLanguageId),
 });
 
 const putSeoSchema = object({
-  seoContents: schemaSEOContent,
+  seoContents: array(schemaSEOContent),
 });
 
 const putContactFormSchema = object({

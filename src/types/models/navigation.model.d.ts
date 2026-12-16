@@ -9,7 +9,7 @@ export interface INavigationModel {
   rank: number;
   isPrimary: boolean;
   isSecondary: boolean;
-  contents: INavigationContentModel;
+  contents: INavigationContentModel[];
   createdAt?: string;
   updatedAt?: string;
 }

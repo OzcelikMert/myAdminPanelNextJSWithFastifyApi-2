@@ -5,8 +5,8 @@ import { PostTypeId } from '@constants/postTypes';
 const schema = object({
   parentId: string().optional(),
   postId: string().min(1),
-  postTypeId: z.nativeEnum(PostTypeId),
-  statusId: z.nativeEnum(StatusId),
+  postTypeId: z.enum(PostTypeId),
+  statusId: z.enum(StatusId),
   message: string().min(1),
 });
 

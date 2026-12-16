@@ -17,7 +17,7 @@ export interface IPostModel {
   isFixed?: boolean;
   categories?: string[];
   tags?: string[];
-  contents: IPostContentModel;
+  contents: IPostContentModel[];
   beforeAndAfter?: IPostBeforeAndAfterModel;
   eCommerce?: IPostECommerceModel;
   components?: string[];

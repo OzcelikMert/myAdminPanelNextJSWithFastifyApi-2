@@ -7,7 +7,6 @@ import ComponentThemeFormInputSelect from '@components/theme/form/inputs/select'
 import { IPageNavigationAddState } from '@pages/navigation/add';
 import ComponentThemeFormSelectImage from '@components/theme/form/inputs/selectImage';
 import { PostTermTypeId } from '@constants/postTermTypes';
-import { I18Util } from '@utils/i18.util';
 
 type IComponentProps = {
   termTypeId: PostTermTypeId;

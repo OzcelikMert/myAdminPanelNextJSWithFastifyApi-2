@@ -4,8 +4,8 @@ import { StatusId } from '@constants/status';
 import { PermissionId } from '@constants/permissions';
 
 const schema = object({
-  roleId: z.nativeEnum(UserRoleId),
-  statusId: z.nativeEnum(StatusId),
+  roleId: z.enum(UserRoleId),
+  statusId: z.enum(StatusId),
   name: string().min(3),
   username: string()
     .min(2)
@@ -13,7 +13,7 @@ const schema = object({
     .regex(/^[a-zA-Z0-9_-]+$/),
   email: string().min(1).email(),
   password: string().min(1),
-  permissions: array(z.nativeEnum(PermissionId)).optional().default([]),
+  permissions: array(z.enum(PermissionId)).optional().default([]),
   banDateEnd: string().optional(),
   banComment: string().optional(),
 });
