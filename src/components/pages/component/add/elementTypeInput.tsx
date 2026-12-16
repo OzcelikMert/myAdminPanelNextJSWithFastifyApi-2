@@ -75,8 +75,8 @@ type IComponentProps = {
 
 const ComponentPageComponentAddElementTypeInput = React.memo(
   (props: IComponentProps) => {
-    const contentInputName = `elements.${props.index}.contents.content`;
-    const urlInputName = `elements.${props.index}.contents.url`;
+    const contentInputName = `elements.${props.index}.contents[0].content`;
+    const urlInputName = `elements.${props.index}.contents[0].url`;
     const t = useAppSelector(selectTranslation);
 
     switch (props.data.typeId) {

@@ -34,6 +34,7 @@ import ComponentThemeWebsiteLinkPostTerm from '@components/theme/websiteLink/pos
 import { IActionWithPayload } from 'types/hooks';
 import { useToast } from '@hooks/toast';
 import { ArrayLibrary } from '@library/variable/array';
+import { ContentUtils } from '@utils/contents.util';
 
 type IPageState = {
   typeId: PostTermTypeId;
@@ -118,6 +119,7 @@ export default function PagePostTermList() {
   const isPageLoading = useAppSelector((state) => state.pageState.isLoading);
   const sessionAuth = useAppSelector((state) => state.sessionState.auth);
   const mainLangId = useAppSelector((state) => state.settingState.mainLangId);
+  const getContent = (contents: IPostTermGetResultService['contents']) => ContentUtils.getWithFallBack(contents);
 
   const getQueries = () => {
     return {
@@ -307,14 +309,13 @@ export default function PagePostTermList() {
     if (serviceResult.status) {
       const newItems = state.items;
       const newItem = ArrayLibrary.findSingle(newItems, '_id', state.selectedItemId);
-      if (newItem) {
-        newItem.rank = rank;
-      }
+      if (!newItem) return false;
+      newItem.rank = rank;
       dispatch({ type: ActionTypes.SET_ITEMS, payload: newItems });
       showToast({
         type: 'success',
         title: t('successful'),
-        content: `'${newItem?.contents?.title}' ${t('itemEdited')}`,
+        content: `'${getContent(newItem?.contents)?.title}' ${t('itemEdited')}`,
         timeOut: 3,
       });
       return true;
@@ -391,8 +392,8 @@ export default function PagePostTermList() {
         cell: (row) => (
           <div className="image pt-2 pb-2">
             <Image
-              src={ImageSourceUtil.getUploadedImageSrc(row.contents?.image)}
-              alt={row.contents?.title ?? ''}
+              src={ImageSourceUtil.getUploadedImageSrc(getContent(row.contents)?.image)}
+              alt={getContent(row.contents)?.title ?? ''}
               width={75}
               height={75}
               className="img-fluid"
@@ -402,7 +403,7 @@ export default function PagePostTermList() {
       },
       {
         name: t('title'),
-        selector: (row) => row.contents?.title || t('[noLangAdd]'),
+        selector: (row) => getContent(row.contents)?.title || t('[noLangAdd]'),
         sortable: true,
         cell: (row) => (
           <div className="row w-100">
@@ -415,8 +416,8 @@ export default function PagePostTermList() {
               <ComponentThemeWebsiteLinkPostTerm
                 postTypeId={row.postTypeId}
                 typeId={row.typeId}
-                text={row.contents?.title || t('[noLangAdd]')}
-                url={row.contents?.url}
+                text={getContent(row.contents)?.title || t('[noLangAdd]')}
+                url={getContent(row.contents)?.url}
               />
             </div>
           </div>
@@ -429,8 +430,8 @@ export default function PagePostTermList() {
         ? {
             name: t('main'),
             selector: (row) =>
-              row.parentId
-                ? row.parent?.contents?.title || t('[noLangAdd]')
+              row.parentId && row.parent
+                ? getContent(row.parent.contents)?.title || t('[noLangAdd]')
                 : t('notSelected'),
             sortable: true,
           }
@@ -535,7 +536,7 @@ export default function PagePostTermList() {
         }
         onSubmit={(rank) => onChangeRank(rank)}
         rank={selectedItem?.rank}
-        title={selectedItem?.contents?.title}
+        title={selectedItem && getContent(selectedItem.contents)?.title}
       />
       <div className="row">
         <div className="col-md-3 mb-3">

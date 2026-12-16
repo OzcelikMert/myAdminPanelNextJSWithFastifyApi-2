@@ -2,7 +2,7 @@ import { StringLibrary } from '@library/variable/string';
 import React, { useReducer, useState } from 'react';
 import Swal from 'sweetalert2';
 import { PostService } from '@services/post.service';
-import { IPostGetManyResultService } from 'types/services/post.service';
+import { IPostGetManyResultService, IPostGetResultService } from 'types/services/post.service';
 import ComponentDataTable, {
   IComponentDataTableColumn,
 } from '@components/elements/table/dataTable';
@@ -42,6 +42,7 @@ import ComponentThemeWebsiteLinkPost from '@components/theme/websiteLink/post';
 import { IActionWithPayload } from 'types/hooks';
 import { useToast } from '@hooks/toast';
 import { ArrayLibrary } from '@library/variable/array';
+import { ContentUtils } from '@utils/contents.util';
 
 type IPageState = {
   typeId: PostTypeId;
@@ -120,6 +121,7 @@ export default function PagePostList() {
   const isPageLoading = useAppSelector((state) => state.pageState.isLoading);
   const sessionAuth = useAppSelector((state) => state.sessionState.auth);
   const mainLangId = useAppSelector((state) => state.settingState.mainLangId);
+  const getContent = (contents: IPostGetResultService['contents']) => ContentUtils.getWithFallBack(contents);
   const currencyId = useAppSelector((state) => state.settingState.currencyId);
 
   const getQueries = () => {
@@ -297,14 +299,13 @@ export default function PagePostList() {
     if (serviceResult.status) {
       const newItems = state.items;
       const newItem = ArrayLibrary.findSingle(newItems, '_id', state.selectedItemId);
-      if (newItem) {
-        newItem.rank = rank;
-      }
+      if (!newItem) return false;
+      newItem.rank = rank;
       dispatch({ type: ActionTypes.SET_ITEMS, payload: newItems });
       showToast({
         type: 'success',
         title: t('successful'),
-        content: `'${newItem?.contents?.title}' ${t('itemEdited')}`,
+        content: `'${getContent(newItem?.contents)?.title}' ${t('itemEdited')}`,
         timeOut: 3,
       });
       return true;
@@ -385,14 +386,14 @@ export default function PagePostList() {
         width: '105px',
         cell: (row) => {
           return row.contents &&
-            row.contents.icon &&
-            row.contents.icon.length > 0 ? (
-            <small>{row.contents?.icon}</small>
+            getContent(row.contents)?.icon &&
+            getContent(row.contents)!.icon!.length > 0 ? (
+            <small>{getContent(row.contents)?.icon}</small>
           ) : (
             <div className="image pt-2 pb-2">
               <Image
-                src={ImageSourceUtil.getUploadedImageSrc(row.contents?.image)}
-                alt={row.contents?.title ?? ''}
+                src={ImageSourceUtil.getUploadedImageSrc(getContent(row.contents)?.image)}
+                alt={getContent(row.contents)?.title ?? ''}
                 className="post-image img-fluid"
                 width={75}
                 height={75}
@@ -403,7 +404,7 @@ export default function PagePostList() {
       },
       {
         name: t('title'),
-        selector: (row) => row.contents?.title || t('[noLangAdd]'),
+        selector: (row) => getContent(row.contents)?.title || t('[noLangAdd]'),
         cell: (row) => (
           <div className="row w-100">
             <div className="col-md-8">
@@ -414,8 +415,8 @@ export default function PagePostList() {
               }
               <ComponentThemeWebsiteLinkPost
                 typeId={row.typeId}
-                text={row.contents?.title || t('[noLangAdd]')}
-                url={row.contents?.url}
+                text={getContent(row.contents)?.title || t('[noLangAdd]')}
+                url={getContent(row.contents)?.url}
               />
             </div>
             <div className="col-md-4">
@@ -449,7 +450,7 @@ export default function PagePostList() {
                         }
                         className={`badge badge-gradient-success m-1 cursor-pointer`}
                       >
-                        {item.contents?.title || t('[noLangAdd]')}
+                        {ContentUtils.getWithFallBack(item.contents)?.title || t('[noLangAdd]')}
                       </label>
                     ) : null
                   )}
@@ -624,7 +625,7 @@ export default function PagePostList() {
         }
         onSubmit={(rank) => onChangeRank(rank)}
         rank={item?.rank}
-        title={item?.contents?.title}
+        title={item && getContent(item.contents)?.title}
       />
       <div className="row mb-3">
         <div className="col-md-8">

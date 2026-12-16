@@ -26,7 +26,7 @@ export type IPostGetResultServiceECommerceVariation = {
   > & {
     _id?: string;
     alternates?: IPostAlternateService[];
-    contents?: IPostContentModel;
+    contents?: IPostContentModel[];
     author?: IUserPopulateService;
     lastAuthor?: IUserPopulateService;
   };
@@ -49,7 +49,7 @@ export type IPostGetResultService<T = IPostTermPopulateService> = {
   views?: number;
   categories?: T[];
   tags?: T[];
-  contents?: IPostContentModel;
+  contents: IPostContentModel[];
   alternates?: IPostAlternateService[];
   eCommerce?: IPostGetResultServiceECommerce<T>;
 } & Omit<

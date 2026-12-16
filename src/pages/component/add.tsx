@@ -25,7 +25,7 @@ import {
 import ComponentThemeForm from '@components/theme/form';
 import { useDidMount, useEffectAfterDidMount } from '@library/react/hooks';
 import ComponentSpinnerDonut from '@components/elements/spinners/donut';
-import { useForm } from 'react-hook-form';
+import { Resolver, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { ComponentSchema } from '@schemas/component.schema';
 import ComponentPageComponentAddElementEditModal from '@components/pages/component/add/editElementModal';
@@ -175,7 +175,7 @@ export default function PageComponentAdd() {
     },
     resolver: zodResolver(
       queries._id ? ComponentSchema.putWithId : ComponentSchema.post
-    ),
+    ) as unknown as Resolver<IPageFormState>,
   });
   const { showToast } = useToast();
   const [isPageLoaded, setIsPageLoaded] = useState(false);
@@ -330,9 +330,9 @@ export default function PageComponentAdd() {
         rank: formValues.elements.length + 1,
         typeId: ElementTypeId.Text,
         key: '',
-        contents: {
+        contents: [{
           langId: state.langId,
-        },
+        }],
       },
     ];
     form.setValue('elements', newElements);

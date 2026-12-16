@@ -28,7 +28,7 @@ const postSchema = schema;
 
 const putWithIdSchema = object({
   _id: string().min(1),
-}).extend(postSchema);
+}).merge(postSchema);
 
 export type IComponentPostSchema = z.infer<typeof postSchema>;
 export type IComponentPutWithIdSchema = z.infer<typeof putWithIdSchema>;

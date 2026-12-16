@@ -20,7 +20,7 @@ const postSchema = schema;
 
 const putWithIdSchema = object({
   _id: string().min(1),
-}).extend(schema);
+}).merge(schema);
 
 const putStatusManySchema = object({
   _id: array(string().min(1)).min(1),

@@ -29,9 +29,9 @@ import ComponentPageDashboardReportOne from '@components/pages/dashboard/reportO
 import ComponentPageDashboardReportTwo from '@components/pages/dashboard/reportTwo';
 import ComponentThemeWebsiteLinkPost from '@components/theme/websiteLink/post';
 import { IActionWithPayload } from 'types/hooks';
-import { ApiEndPoints } from '@constants/apiEndPoints';
 import { ApiResult } from '@library/api/result';
 import { ArrayLibrary } from '@library/variable/array';
+import { ContentUtils } from '@utils/contents.util';
 
 export type IPageDashboardState = {
   lastPosts: IPostGetManyResultService[];
@@ -121,6 +121,7 @@ export default function PageDashboard() {
   const t = useAppSelector(selectTranslation);
   const appDispatch = useAppDispatch();
   const mainLangId = useAppSelector((state) => state.settingState.mainLangId);
+  const getContent = (contents: IPostGetManyResultService['contents']) => ContentUtils.getWithFallBack(contents);
   const isPageLoading = useAppSelector((state) => state.pageState.isLoading);
 
   const [state, dispatch] = useReducer(reducer, initialState);
@@ -287,8 +288,8 @@ export default function PageDashboard() {
         cell: (row) => (
           <div className="image pt-2 pb-2">
             <Image
-              src={ImageSourceUtil.getUploadedImageSrc(row.contents?.image)}
-              alt={row.contents?.title ?? ''}
+              src={ImageSourceUtil.getUploadedImageSrc(getContent(row.contents)?.image)}
+              alt={getContent(row.contents)?.title ?? ''}
               width={75}
               height={75}
               className="post-image img-fluid"
@@ -298,13 +299,13 @@ export default function PageDashboard() {
       },
       {
         name: t('title'),
-        selector: (row) => row.contents?.title || t('[noLangAdd]'),
+        selector: (row) => getContent(row.contents)?.title || t('[noLangAdd]'),
         sortable: true,
         cell: (row) => (
           <ComponentThemeWebsiteLinkPost
             typeId={row.typeId}
-            text={row.contents?.title || t('[noLangAdd]')}
-            url={row.contents?.url}
+            text={getContent(row.contents)?.title || t('[noLangAdd]')}
+            url={getContent(row.contents)?.url}
           />
         ),
       },

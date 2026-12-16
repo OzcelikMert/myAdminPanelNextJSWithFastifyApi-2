@@ -27,6 +27,7 @@ import { useDidMount, useEffectAfterDidMount } from '@library/react/hooks';
 import { IActionWithPayload } from 'types/hooks';
 import { useToast } from '@hooks/toast';
 import { ArrayLibrary } from '@library/variable/array';
+import { ContentUtils } from '@utils/contents.util';
 
 type IPageState = {
   items: INavigationGetResultService[];
@@ -94,6 +95,7 @@ export default function PageNavigationList() {
   const isPageLoading = useAppSelector((state) => state.pageState.isLoading);
   const sessionAuth = useAppSelector((state) => state.sessionState.auth);
   const mainLangId = useAppSelector((state) => state.settingState.mainLangId);
+  const getContent = (contents: INavigationGetResultService['contents']) => ContentUtils.getWithFallBack(contents);
 
   const [state, dispatch] = useReducer(reducer, initialState);
   const { showToast, hideToast } = useToast();
@@ -229,14 +231,13 @@ export default function PageNavigationList() {
     if (serviceResult.status) {
       const newItems = state.items;
       const newItem = ArrayLibrary.findSingle(newItems, '_id', state.selectedItemId);
-      if (newItem) {
-        newItem.rank = rank;
-      }
+      if (!newItem) return false;
+      newItem.rank = rank;
       dispatch({ type: ActionTypes.SET_ITEMS, payload: newItems });
       showToast({
         type: 'success',
         title: t('successful'),
-        content: `'${newItem?.contents?.title}' ${t('itemEdited')}`,
+        content: `'${getContent(newItem.contents)?.title}' ${t('itemEdited')}`,
         timeOut: 3,
       });
       return true;
@@ -299,7 +300,7 @@ export default function PageNavigationList() {
     return [
       {
         name: t('title'),
-        selector: (row) => row.contents?.title || t('[noLangAdd]'),
+        selector: (row) => getContent(row.contents)?.title || t('[noLangAdd]'),
         cell: (row) => (
           <div className="row w-100">
             <div className="col-md-12">
@@ -309,7 +310,7 @@ export default function PageNavigationList() {
                 />
               }
               {row.parentId ? <span className="pe-3">-</span> : null}
-              {row.contents?.title || t('[noLangAdd]')}
+              {getContent(row.contents)?.title || t('[noLangAdd]')}
             </div>
           </div>
         ),
@@ -320,7 +321,7 @@ export default function PageNavigationList() {
         name: t('main'),
         selector: (row) =>
           row.parentId
-            ? row.parent?.contents?.title || t('[noLangAdd]')
+            ? getContent(row.parent?.contents)?.title || t('[noLangAdd]')
             : t('notSelected'),
         sortable: true,
       },
@@ -403,7 +404,7 @@ export default function PageNavigationList() {
         }
         onSubmit={(rank) => onChangeRank(rank)}
         rank={selectedItem?.rank}
-        title={selectedItem?.contents?.title}
+        title={selectedItem && getContent(selectedItem.contents)?.title}
       />
       <div className="grid-margin stretch-card">
         <div className="card">

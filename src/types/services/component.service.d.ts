@@ -11,7 +11,7 @@ export interface IComponentAlternateService {
 }
 
 export type IComponentGetResultServiceElement = {
-  contents?: IComponentElementContentModel;
+  contents: IComponentElementContentModel[];
   alternates?: IComponentAlternateService[];
 } & Omit<IComponentElementModel, 'contents'>;
 

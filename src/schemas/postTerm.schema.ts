@@ -25,7 +25,7 @@ const postSchema = schema;
 
 const putWithIdSchema = object({
   _id: string().min(1),
-}).extend(schema);
+}).merge(schema);
 
 const putStatusManySchema = object({
   postTypeId: z.enum(PostTypeId),

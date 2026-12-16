@@ -1,21 +1,21 @@
 /* You can add global styles to this file, and also import other style files */
 
 /* === Plugin styles === */
-@import '~react-bootstrap-typeahead/css/Typeahead';
-@import '~react-datepicker/dist/react-datepicker.css';
-@import "~bootstrap/scss/functions";
-@import "~bootstrap/scss/variables";
+@import 'react-bootstrap-typeahead/css/Typeahead';
+@import 'react-datepicker/dist/react-datepicker.css';
+@import "bootstrap/scss/functions";
+@import "bootstrap/scss/variables";
 
 @import "mixins/variables-colors";
 
-@import "~compass-mixins/lib/compass";
-@import "~compass-mixins/lib/animate";
-@import "~bootstrap/scss/bootstrap";
-@import '~react-toastify/dist/ReactToastify.css';
+@import "../../../node_modules/compass-mixins/lib/compass";
+@import "../../../node_modules/compass-mixins/lib/animate";
+@import "bootstrap/scss/bootstrap";
+@import 'react-toastify/dist/ReactToastify.css';
 
 /* === Icon fonts === */
-@import "~@mdi/font/scss/materialdesignicons";
-@import "~font-awesome/scss/font-awesome";
+@import "../../../node_modules/@mdi/font/scss/materialdesignicons";
+@import "../../../node_modules/font-awesome/scss/font-awesome";
 
 /* === Template mixins === */
 @import "mixins/variables";
