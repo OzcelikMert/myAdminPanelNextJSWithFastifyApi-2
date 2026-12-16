@@ -34,6 +34,7 @@ import { IActionWithPayload } from 'types/hooks';
 import { useToast } from '@hooks/toast';
 import ComponentThemeTabs from '@components/theme/tabs';
 import ComponentThemeTab from '@components/theme/tabs/tab';
+import { ContentUtils } from '@utils/contents.util';
 
 export type IPagePostTermAddState = {
   mainTabActiveKey: string;
@@ -115,12 +116,12 @@ const initialFormState: IPagePostTermAddFormState = {
   parentId: '',
   statusId: StatusId.Active,
   rank: 0,
-  contents: {
+  contents: [{
     langId: '',
     image: '',
     title: '',
     url: '',
-  },
+  }],
 };
 
 type IPageProps = {
@@ -168,14 +169,11 @@ export default function PagePostTermAdd(props: IPageProps) {
       typeId: queries.termTypeId,
       postTypeId: queries.postTypeId,
       _id: queries._id ?? props._id ?? '',
-      contents: {
-        ...initialFormState.contents,
-        langId: mainLangId,
-      },
+      contents: [{ ...initialFormState.contents[0], langId: mainLangId }],
     },
     resolver: zodResolver(
       queries._id ? PostTermSchema.putWithId : PostTermSchema.post
-    ),
+    ) as unknown as import('react-hook-form').Resolver<IPagePostTermAddFormState>,
   });
   const { showToast } = useToast();
   const [isPageLoaded, setIsPageLoaded] = useState(false);
@@ -304,7 +302,7 @@ export default function PagePostTermAdd(props: IPageProps) {
           if (item._id === queries._id) continue;
           newItems.push({
             value: item._id,
-            label: item.contents?.title || t('[noLangAdd]'),
+            label: ContentUtils.getByLangId(item.contents, mainLangId)?.title || t('[noLangAdd]'),
           });
         }
         dispatch({ type: ActionTypes.SET_ITEMS, payload: newItems });
@@ -331,13 +329,16 @@ export default function PagePostTermAdd(props: IPageProps) {
         form.reset({
           ...item,
           parentId: item.parentId || '',
-          contents: {
-            ...item.contents,
+          contents: ContentUtils.putLangFirst(item.contents, _langId, () => ({
             langId: _langId,
-          },
+            title: '',
+            image: '',
+            shortContent: '',
+            url: '',
+          })),
         });
         if (_langId == mainLangId) {
-          mainTitleRef.current = item.contents?.title || '';
+          mainTitleRef.current = ContentUtils.getByLangId(item.contents, _langId)?.title || '';
         }
       } else {
         await navigatePage();
@@ -373,7 +374,7 @@ export default function PagePostTermAdd(props: IPageProps) {
               ...state.items,
               {
                 value: newItem._id,
-                label: newItem.contents.title || t('[noLangAdd]'),
+                label: ContentUtils.getByLangId(newItem.contents, state.langId)?.title || t('[noLangAdd]'),
               },
             ],
           });
@@ -411,7 +412,7 @@ export default function PagePostTermAdd(props: IPageProps) {
           <ComponentPagePostTermAddHeader
             item={state.item}
             langId={state.langId}
-            views={formValues.contents.views}
+            views={formValues.contents[0]?.views}
             showLanguageSelector={formValues._id ? true : false}
             onChangeLanguage={(_id) => onChangeLanguage(_id)}
             onNavigatePage={() => navigatePage()}
@@ -443,7 +444,7 @@ export default function PagePostTermAdd(props: IPageProps) {
                       <ComponentPagePostTermAddTabGeneral
                         items={state.items}
                         termTypeId={formValues.typeId}
-                        image={formValues.contents.image}
+                        image={formValues.contents[0]?.image}
                         parentId={formValues.parentId}
                         isModal={props.isModal}
                         showParentSelect={[

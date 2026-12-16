@@ -19,9 +19,9 @@ const initialFormState: IComponentFormState = {
   rank: 1,
   typeId: ElementTypeId.Text,
   key: '',
-  contents: {
+  contents: [{
     langId: '',
-  },
+  }],
 };
 
 type IComponentProps = {

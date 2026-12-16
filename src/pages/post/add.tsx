@@ -52,6 +52,7 @@ import ComponentThemeTab from '@components/theme/tabs/tab';
 import { ComponentEndPointPermission } from '@constants/endPointPermissions/component.endPoint.permission';
 import { ArrayLibrary } from '@library/variable/array';
 import { StringLibrary } from '@library/variable/string';
+import { ContentUtils } from '@utils/contents.util';
 
 export type IPagePostAddState = {
   authors: IComponentInputSelectData<string>[];
@@ -236,10 +237,10 @@ const initialFormState: IPageFormState = {
   statusId: StatusId.Active,
   rank: 0,
   isFixed: false,
-  contents: {
+  contents: [{
     langId: '',
     title: '',
-  },
+  }],
 };
 
 type IPageQueries = {
@@ -272,12 +273,9 @@ export default function PagePostAdd() {
       ...initialFormState,
       typeId: queries.postTypeId,
       _id: queries._id ?? '',
-      contents: {
-        ...initialFormState.contents,
-        langId: mainLangId,
-      },
+      contents: [{ ...initialFormState.contents[0], langId: mainLangId }],
     },
-    resolver: zodResolver(PostUtil.getSchema(queries.postTypeId, queries._id)),
+    resolver: zodResolver(PostUtil.getSchema(queries.postTypeId, queries._id)) as unknown as import('react-hook-form').Resolver<IPageFormState>,
   });
 
   const { showToast } = useToast();
@@ -491,22 +489,22 @@ export default function PagePostAdd() {
         if (term.typeId == PostTermTypeId.Category) {
           newCategories.push({
             value: term._id,
-            label: term.contents?.title || t('[noLangAdd]'),
+            label: ContentUtils.getByLangId(term.contents, mainLangId)?.title || t('[noLangAdd]'),
           });
         } else if (term.typeId == PostTermTypeId.Tag) {
           newTags.push({
             value: term._id,
-            label: term.contents?.title || t('[noLangAdd]'),
+            label: ContentUtils.getByLangId(term.contents, mainLangId)?.title || t('[noLangAdd]'),
           });
         } else if (term.typeId == PostTermTypeId.Attributes) {
           newAttributes.push({
             value: term._id,
-            label: term.contents?.title || t('[noLangAdd]'),
+            label: ContentUtils.getByLangId(term.contents, mainLangId)?.title || t('[noLangAdd]'),
           });
         } else if (term.typeId == PostTermTypeId.Variations) {
           newVariations.push({
             value: term._id,
-            label: term.contents?.title || t('[noLangAdd]'),
+            label: ContentUtils.getByLangId(term.contents, mainLangId)?.title || t('[noLangAdd]'),
             parentId: term.parentId || '',
           });
         }
@@ -547,13 +545,12 @@ export default function PagePostAdd() {
         const newFormState: IPageFormState = {
           ...formValues,
           ...(item as IPostUpdateWithIdParamService),
-          contents: {
-            ...formValues.contents,
-            content: '',
-            ...item.contents,
-            views: item.contents?.views ?? 0,
+          contents: ContentUtils.putLangFirst(item.contents, _langId, () => ({
             langId: _langId,
-          },
+            title: '',
+            content: '',
+            shortContent: '',
+          })),
         };
 
         if (item.categories) {
@@ -591,11 +588,11 @@ export default function PagePostAdd() {
                 statusId: StatusId.Active,
                 rank: 0,
                 ...variation.product,
-                contents: {
-                  title: '',
-                  ...variation.product?.contents,
-                  langId: _langId,
-                },
+                contents: ContentUtils.putLangFirst(
+                  variation.product?.contents,
+                  _langId,
+                  () => ({ langId: _langId, title: '', content: '', shortContent: '' })
+                ),
               },
             })),
           };
@@ -606,12 +603,14 @@ export default function PagePostAdd() {
         dispatch({
           type: ActionTypes.SET_IS_ICON_ACTIVE,
           payload: Boolean(
-            item.contents && item.contents.icon && item.contents.icon.length > 0
+            ContentUtils.getByLangId(item.contents, _langId)?.icon?.length
+              ? true
+              : false
           ),
         });
 
         if (_langId == mainLangId) {
-          mainTitleRef.current = item.contents?.title ?? '';
+          mainTitleRef.current = ContentUtils.getByLangId(item.contents, _langId)?.title ?? '';
         }
       } else {
         await navigatePage();
@@ -712,7 +711,7 @@ export default function PagePostAdd() {
           payload: [
             ...state.categoryTerms,
             {
-              label: item.contents?.title || t('[noLangAdd]'),
+              label: ContentUtils.getByLangId(item.contents, mainLangId)?.title || t('[noLangAdd]'),
               value: item._id,
             },
           ],
@@ -724,7 +723,7 @@ export default function PagePostAdd() {
           payload: [
             ...state.tagTerms,
             {
-              label: item.contents?.title || t('[noLangAdd]'),
+              label: ContentUtils.getByLangId(item.contents, mainLangId)?.title || t('[noLangAdd]'),
               value: item._id,
             },
           ],
@@ -743,25 +742,25 @@ export default function PagePostAdd() {
 
   const onClickAddNewButton = () => {
     const formValues = form.getValues();
-    form.setValue('contents.buttons', [
-      ...(formValues.contents.buttons ?? []),
+    form.setValue('contents.0.buttons', [
+      ...(formValues.contents[0]?.buttons ?? []),
       {
         _id: StringLibrary.createId(),
         title: '',
         url: '',
       },
     ]);
-    form.trigger(['contents.buttons']);
+    form.trigger(['contents.0.buttons']);
   };
 
   const onClickDeleteButton = (_id: string) => {
     const formValues = form.getValues();
-    if (formValues.contents.buttons) {
+    if (formValues.contents[0]?.buttons) {
       form.setValue(
-        'contents.buttons',
-        formValues.contents.buttons.filter((button) => button._id != _id)
+        'contents.0.buttons',
+        formValues.contents[0].buttons!.filter((button) => button._id != _id)
       );
-      form.trigger(['contents.buttons']);
+      form.trigger(['contents.0.buttons']);
     }
   };
 
@@ -888,10 +887,10 @@ export default function PagePostAdd() {
             _id: productId,
             statusId: StatusId.Active,
             rank: formValues.eCommerce.variations.length ?? 0,
-            contents: {
+            contents: [{
               title: '',
-              langId: formValues.contents.langId,
-            },
+              langId: formValues.contents[0].langId,
+            }],
             eCommerce: {
               images: [],
               typeId: ProductTypeId.SimpleProduct,
@@ -1162,7 +1161,7 @@ export default function PagePostAdd() {
                 PostTypeId.Service,
               ].includes(formValues.typeId)
           )}
-          views={formValues.contents.views}
+          views={formValues.contents[0]?.views}
           showLanguageSelector={formValues._id ? true : false}
           onNavigatePage={() => navigatePage()}
           onChangeLanguage={(_id) => onChangeLanguage(_id)}
@@ -1192,7 +1191,7 @@ export default function PagePostAdd() {
                     <ComponentThemeTab
                       eventKey="general"
                       title={t('general')}
-                      formFieldErrorKeys={['contents.title']}
+                      formFieldErrorKeys={['contents.0.title']}
                     >
                       <ComponentPagePostAddTabGeneral
                         categoryTerms={state.categoryTerms}
@@ -1292,7 +1291,7 @@ export default function PagePostAdd() {
               formValues.typeId
             ) ? (
               <ComponentPagePostAddButtons
-                buttons={formValues.contents.buttons}
+                buttons={formValues.contents[0]?.buttons}
                 onClickAddNew={() => onClickAddNewButton()}
                 onClickDelete={(_id) => onClickDeleteButton(_id)}
               />

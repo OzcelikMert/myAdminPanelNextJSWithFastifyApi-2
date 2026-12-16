@@ -21,7 +21,7 @@ const ComponentPagePostButtons = React.memo((props: IComponentProps) => {
           <h4>
             {t('buttons')}{' '}
             <ComponentThemeToolTipFormFieldErrors
-              keys={['contents.buttons']}
+              keys={['contents.0.buttons']}
               hideFieldTitles
             />
           </h4>

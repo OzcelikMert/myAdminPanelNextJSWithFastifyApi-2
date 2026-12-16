@@ -24,7 +24,6 @@ import { SettingSchema } from '@schemas/setting.schema';
 import ComponentPageSettingsSEOHeader from '@components/pages/settings/seo/header';
 import { IActionWithPayload } from 'types/hooks';
 import { useToast } from '@hooks/toast';
-import { I18Util } from '@utils/i18.util';
 import { ArrayLibrary } from '@library/variable/array';
 
 export type IPageSettingsSEOState = {
@@ -103,7 +102,7 @@ export default function PageSettingsSEO() {
         langId: mainLangId,
       },
     },
-    resolver: zodResolver(SettingSchema.putSeo),
+    resolver: zodResolver(SettingSchema.putSeo) as unknown as import('react-hook-form').Resolver<IPageFormState>,
   });
   const { showToast } = useToast();
   const [isPageLoaded, setIsPageLoaded] = useState(false);
@@ -245,7 +244,7 @@ export default function PageSettingsSEO() {
                       <ComponentThemeFormInput
                         title={t('websiteTitle')}
                         type="text"
-                        name="seoContents.title"
+                        name="seoContents.0.title"
                         maxLength={50}
                       />
                     </div>
@@ -253,7 +252,7 @@ export default function PageSettingsSEO() {
                       <ComponentThemeFormInput
                         title={t('websiteDescription')}
                         type="textarea"
-                        name="seoContents.content"
+                        name="seoContents.0.content"
                         maxLength={120}
                       />
                     </div>
@@ -261,7 +260,7 @@ export default function PageSettingsSEO() {
                       <ComponentThemeFormInputTags
                         title={t('websiteTags')}
                         placeHolder={t('writeAndPressEnter')}
-                        name="seoContents.tags"
+                        name="seoContents.0.tags"
                       />
                     </div>
                   </div>

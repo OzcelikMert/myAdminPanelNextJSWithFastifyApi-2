@@ -1,10 +1,10 @@
 import React from 'react';
-import { IUserModel } from 'types/models/user.model';
 import { useAppSelector } from '@redux/hooks';
 import { selectTranslation } from '@redux/features/translationSlice';
+import { IUserGetResultService } from 'types/services/user.service';
 
 type IComponentProps = {
-  userInfo: IUserModel;
+  userInfo: IUserGetResultService;
 };
 
 const ComponentThemeUserProfileCardSocialMedia = React.memo(

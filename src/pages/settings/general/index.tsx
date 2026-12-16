@@ -121,7 +121,7 @@ export default function PageSettingsGeneral() {
       ...initialFormState,
       panelLangId: LocalStorageUtil.getLanguageId(),
     },
-    resolver: zodResolver(SettingSchema.putGeneral),
+    resolver: zodResolver(SettingSchema.putGeneral) as unknown as import('react-hook-form').Resolver<IPageFormState>,
   });
   const { showToast, hideToast } = useToast();
   const [isPageLoaded, setIsPageLoaded] = useState(false);

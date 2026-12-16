@@ -118,7 +118,7 @@ const ComponentPagePostAddECommerceTabVariationsItem = React.memo(
               <div className="row">
                 <ComponentThemeToolTipFormFieldErrors
                   keys={[
-                    `eCommerce.variations.${props.index}.product.contents.title`,
+                    `eCommerce.variations.${props.index}.product.contents.0.title`,
                   ]}
                   className="col-md text-center text-md-start mb-2 mb-md-0"
                 />
@@ -170,7 +170,7 @@ const ComponentPagePostAddECommerceTabVariationsItem = React.memo(
                 eventKey="general"
                 title={t('general')}
                 formFieldErrorKeys={[
-                  `eCommerce.variations.${props.index}.product.contents.title`,
+                  `eCommerce.variations.${props.index}.product.contents.0.title`,
                 ]}
               >
                 <div className="mb-4">

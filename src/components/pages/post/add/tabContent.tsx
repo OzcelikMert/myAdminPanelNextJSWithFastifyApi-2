@@ -21,8 +21,8 @@ const ComponentPagePostAddTabContent = React.memo((props: IComponentProps) => {
         <ComponentThemeFormInputRichTextbox
           name={
             props.isECommerceVariation
-              ? `eCommerce.variations.${props.index}.product.contents.content`
-              : `contents.content`
+              ? `eCommerce.variations.${props.index}.product.contents.0.content`
+              : `contents.0.content`
           }
         />
       </div>

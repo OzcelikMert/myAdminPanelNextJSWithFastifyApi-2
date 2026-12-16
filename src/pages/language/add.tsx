@@ -116,7 +116,7 @@ export default function PageSettingLanguageAdd() {
     },
     resolver: zodResolver(
       queries._id ? LanguageSchema.putWithId : LanguageSchema.post
-    ),
+    ) as unknown as import('react-hook-form').Resolver<IPageFormState>,
   });
   const { showToast } = useToast();
   const [isPageLoaded, setIsPageLoaded] = useState(false);

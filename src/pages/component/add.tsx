@@ -39,6 +39,7 @@ import ComponentThemeTabs from '@components/theme/tabs';
 import ComponentThemeTab from '@components/theme/tabs/tab';
 import { ArrayLibrary } from '@library/variable/array';
 import { StringLibrary } from '@library/variable/string';
+import { ContentUtils } from '@utils/contents.util';
 
 export type IPageComponentAddState = {
   elementTypes: IComponentInputSelectData<ElementTypeId>[];
@@ -260,10 +261,11 @@ export default function PageComponentAdd() {
           ...item,
           elements: item.elements.map((element) => ({
             ...element,
-            contents: {
-              ...element.contents,
+            contents: ContentUtils.putLangFirst(element.contents, _langId, () => ({
               langId: _langId,
-            },
+              content: '',
+              url: '',
+            })),
           })),
         });
 

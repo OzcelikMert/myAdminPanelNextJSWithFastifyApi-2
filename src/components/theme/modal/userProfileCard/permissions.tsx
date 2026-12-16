@@ -1,4 +1,3 @@
-import { IUserModel } from 'types/models/user.model';
 import { IPermissionGroup } from 'types/constants/permissionGroups';
 import { permissions } from '@constants/permissions';
 import { permissionGroups } from '@constants/permissionGroups';
@@ -8,6 +7,7 @@ import { selectTranslation } from '@redux/features/translationSlice';
 import ComponentFieldSet from '@components/elements/fieldSet';
 import React from 'react';
 import { ArrayLibrary } from '@library/variable/array';
+import { IUserGetResultService } from 'types/services/user.service';
 
 const PermissionGroup = React.memo(
   (props: IPermissionGroup & { permissions: IPermission[] }) => {
@@ -43,7 +43,7 @@ const PermissionItem = React.memo((props: IPermission) => {
 });
 
 type IComponentProps = {
-  userInfo: IUserModel;
+  userInfo: IUserGetResultService;
 };
 
 const ComponentThemeUserProfileCardPermissions = React.memo(

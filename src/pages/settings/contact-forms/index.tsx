@@ -85,7 +85,7 @@ export default function PageSettingsContactForms() {
   const [state, dispatch] = useReducer(reducer, initialState);
   const form = useForm<IPageFormState>({
     defaultValues: initialFormState,
-    resolver: zodResolver(SettingSchema.putContactForm),
+    resolver: zodResolver(SettingSchema.putContactForm) as unknown as import('react-hook-form').Resolver<IPageFormState>,
   });
   const { showToast } = useToast();
   const [isPageLoaded, setIsPageLoaded] = useState(false);

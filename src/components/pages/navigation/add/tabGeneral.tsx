@@ -19,14 +19,14 @@ const ComponentPageNavigationAddTabGeneral = React.memo(
         <div className="col-md-7">
           <ComponentThemeFormInput
             title={`${t('title')}*`}
-            name="contents.title"
+            name="contents.0.title"
             type="text"
           />
         </div>
         <div className="col-md-7">
           <ComponentThemeFormInput
             title={`${t('url')}*`}
-            name="contents.url"
+            name="contents.0.url"
             type="text"
           />
         </div>

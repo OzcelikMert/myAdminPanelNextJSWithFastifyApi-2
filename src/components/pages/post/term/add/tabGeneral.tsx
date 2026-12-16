@@ -40,21 +40,21 @@ const ComponentPagePostTermAddTabGeneral = React.memo(
       <div className="row">
         <div className={`${props.isModal ? 'col-md-12' : 'col-md-7'}`}>
           <ComponentThemeFormSelectImage
-            name="contents.image"
+            name="contents.0.image"
             reviewImageClassName={'post-image'}
           />
         </div>
         <div className={`${props.isModal ? 'col-md-12' : 'col-md-7'}`}>
           <ComponentThemeFormInput
             title={`${t('title')}*`}
-            name="contents.title"
+            name="contents.0.title"
             type="text"
           />
         </div>
         <div className={`${props.isModal ? 'col-md-12' : 'col-md-7'}`}>
           <ComponentThemeFormInput
             title={StringLibrary.toCapitalizeCase(t('shortContent'))}
-            name="contents.shortContent"
+            name="contents.0.shortContent"
             type="textarea"
           />
         </div>

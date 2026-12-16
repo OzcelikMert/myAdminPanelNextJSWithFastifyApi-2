@@ -146,7 +146,7 @@ export default function PageUserAdd() {
       _id: queries._id ?? '',
       banDateEnd: DateLibrary.getStringWithMask(new Date(), DateMask.DATE),
     },
-    resolver: zodResolver(queries._id ? UserSchema.putWithId : UserSchema.post),
+    resolver: zodResolver(queries._id ? UserSchema.putWithId : UserSchema.post) as unknown as import('react-hook-form').Resolver<IPageFormState>,
   });
   const prevRoleIdRef = React.useRef(initialFormState.roleId);
   const { showToast } = useToast();

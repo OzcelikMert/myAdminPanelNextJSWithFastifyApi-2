@@ -33,6 +33,7 @@ import { useToast } from '@hooks/toast';
 import ComponentThemeTabs from '@components/theme/tabs';
 import ComponentThemeTab from '@components/theme/tabs/tab';
 import { ArrayLibrary } from '@library/variable/array';
+import { ContentUtils } from '@utils/contents.util';
 
 export type IPageNavigationAddState = {
   items: IComponentInputSelectData<string>[];
@@ -126,11 +127,11 @@ const initialFormState: IPageFormState = {
   _id: '',
   statusId: StatusId.Active,
   rank: 0,
-  contents: {
+  contents: [{
     langId: '',
     title: '',
     url: '',
-  },
+  }],
 };
 
 type IPageQueries = {
@@ -157,14 +158,11 @@ export default function PageNavigationAdd() {
     defaultValues: {
       ...initialFormState,
       _id: queries._id ?? '',
-      contents: {
-        ...initialFormState.contents,
-        langId: mainLangId,
-      },
+      contents: [{ ...initialFormState.contents[0], langId: mainLangId }],
     },
     resolver: zodResolver(
       queries._id ? NavigationSchema.putWithId : NavigationSchema.post
-    ),
+    ) as unknown as import('react-hook-form').Resolver<IPageFormState>,
   });
   const { showToast } = useToast();
   const [isPageLoaded, setIsPageLoaded] = useState(false);
@@ -256,7 +254,7 @@ export default function PageNavigationAdd() {
         if (item._id === queries._id) continue;
         newItems.push({
           value: item._id,
-          label: item.contents?.title || t('[noLangAdd]'),
+          label: ContentUtils.getByLangId(item.contents, mainLangId)?.title || t('[noLangAdd]'),
         });
       }
       form.setValue('rank', newItems.length);
@@ -280,13 +278,14 @@ export default function PageNavigationAdd() {
         form.reset({
           ...item,
           parentId: item.parentId || '',
-          contents: {
-            ...item.contents,
+          contents: ContentUtils.putLangFirst(item.contents, _langId, () => ({
             langId: _langId,
-          },
+            title: '',
+            url: '',
+          })),
         });
         if (_langId == mainLangId) {
-          mainTitleRef.current = item.contents?.title ?? '';
+          mainTitleRef.current = ContentUtils.getByLangId(item.contents, _langId)?.title ?? '';
         }
       } else {
         await navigatePage();
@@ -376,7 +375,7 @@ export default function PageNavigationAdd() {
                     <ComponentThemeTab
                       eventKey="general"
                       title={t('general')}
-                      formFieldErrorKeys={['contents.title', 'contents.url']}
+                      formFieldErrorKeys={['contents.0.title', 'contents.0.url']}
                     >
                       <ComponentPageNavigationAddTabGeneral
                         items={state.items}

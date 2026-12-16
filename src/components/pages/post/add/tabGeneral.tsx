@@ -53,8 +53,8 @@ const ComponentPagePostAddTabGeneral = React.memo((props: IComponentProps) => {
             title={`${t('icon')}`}
             name={
               props.isECommerceVariation
-                ? `eCommerce.variations.${props.index}.product.contents.icon`
-                : `contents.icon`
+                ? `eCommerce.variations.${props.index}.product.contents.0.icon`
+                : `contents.0.icon`
             }
             type="text"
           />
@@ -65,8 +65,8 @@ const ComponentPagePostAddTabGeneral = React.memo((props: IComponentProps) => {
           <ComponentThemeFormSelectImage
             name={
               props.isECommerceVariation
-                ? `eCommerce.variations.${props.index}.product.contents.image`
-                : `contents.image`
+                ? `eCommerce.variations.${props.index}.product.contents.0.image`
+                : `contents.0.image`
             }
             reviewImageClassName={'post-image'}
           />
@@ -77,8 +77,8 @@ const ComponentPagePostAddTabGeneral = React.memo((props: IComponentProps) => {
           title={`${t('title')}*`}
           name={
             props.isECommerceVariation
-              ? `eCommerce.variations.${props.index}.product.contents.title`
-              : `contents.title`
+              ? `eCommerce.variations.${props.index}.product.contents.0.title`
+              : `contents.0.title`
           }
           type="text"
         />
@@ -88,8 +88,8 @@ const ComponentPagePostAddTabGeneral = React.memo((props: IComponentProps) => {
           title={StringLibrary.toCapitalizeCase(t('shortContent'))}
           name={
             props.isECommerceVariation
-              ? `eCommerce.variations.${props.index}.product.contents.shortContent`
-              : `contents.shortContent`
+              ? `eCommerce.variations.${props.index}.product.contents.0.shortContent`
+              : `contents.0.shortContent`
           }
           type="textarea"
         />

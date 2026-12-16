@@ -85,7 +85,7 @@ export default function PageSettingsSocialMedia() {
   const [state, dispatch] = useReducer(reducer, initialState);
   const form = useForm<IPageFormState>({
     defaultValues: initialFormState,
-    resolver: zodResolver(SettingSchema.putSocialMedia),
+    resolver: zodResolver(SettingSchema.putSocialMedia) as unknown as import('react-hook-form').Resolver<IPageFormState>,
   });
   const { showToast } = useToast();
   const [isPageLoaded, setIsPageLoaded] = useState(false);

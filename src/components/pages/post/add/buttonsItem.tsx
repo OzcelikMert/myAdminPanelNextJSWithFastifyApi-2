@@ -31,14 +31,14 @@ const ComponentPagePostButtonsItem = React.memo((props: IComponentProps) => {
             <ComponentThemeFormInput
               type={'text'}
               title={`${t('title')}*`}
-              name={`contents.buttons.${props.index}.title`}
+              name={`contents.0.buttons.${props.index}.title`}
             />
           </div>
           <div className="col-md-6">
             <ComponentThemeFormInput
               type={'text'}
               title={t('url')}
-              name={`contents.buttons.${props.index}.url`}
+              name={`contents.0.buttons.${props.index}.url`}
             />
           </div>
         </div>
