@@ -5,7 +5,7 @@ import React from 'react';
 const Content = React.memo(
   (props: { title: IToastProps['title']; content: IToastProps['content'] }) => {
     return (
-      <div>
+      <div className="w-100">
         {props.title ? <b className="d-block">{props.title}</b> : null}
         {React.isValidElement(props.content) ? (
           props.content

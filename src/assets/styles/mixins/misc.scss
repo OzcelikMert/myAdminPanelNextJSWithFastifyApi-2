@@ -43,6 +43,7 @@ body {
   position: relative;
   transition: width $action-transition-duration $action-transition-timing-function, margin $action-transition-duration $action-transition-timing-function;
   width: 100%;
+  min-width: 0;
   min-height: 100vh;
   @include display-flex();
   @include flex-direction(column);

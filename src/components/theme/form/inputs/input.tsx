@@ -51,11 +51,25 @@ const ComponentThemeFormInput = React.memo(
             if (error) {
               error.title = props.title;
               hasAnError = true;
-              errorText = error.type
-                ? t(I18Util.getFormInputErrorText(error.type), [
-                    props.title ?? '',
-                  ])
-                : (error.message?.toString() ?? '');
+              const minLengthMatch =
+                error.type === 'too_small' &&
+                typeof field.value === 'string' &&
+                field.value.trim().length > 0
+                  ? error.message?.toString().match(/(?:>=|at least\s+)(\d+)/)
+                  : null;
+
+              if (minLengthMatch) {
+                errorText = t('inputMinLengthWithName', [
+                  props.title ?? '',
+                  minLengthMatch[1],
+                ]);
+              } else {
+                errorText = error.type
+                  ? t(I18Util.getFormInputErrorText(error.type), [
+                      props.title ?? '',
+                    ])
+                  : (error.message?.toString() ?? '');
+              }
               errorText = `${errorText}${props.errorInfoText ? ` (${props.errorInfoText})` : ''}`;
             }
           }

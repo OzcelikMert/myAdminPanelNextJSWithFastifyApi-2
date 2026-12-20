@@ -398,6 +398,12 @@ export default function PagePostTermAdd(props: IPageProps) {
           ...initialFormState,
           typeId: params.typeId,
           postTypeId: params.postTypeId,
+          contents: [
+            {
+              ...initialFormState.contents[0],
+              langId: state.langId || mainLangId,
+            },
+          ],
         });
       }
     }

@@ -13,6 +13,7 @@
   "updateStatus": "Durum Güncelle",
   "fillCorrectlyWithName": "Lütfen '{{0}}' alanını doğru bir şekilde girdiğinizden emin olunuz!",
   "inputIsRequiredWithName": "'{{0}}' alanı gereklidir! Lütfen boş bırakmayınız.",
+  "inputMinLengthWithName": "'{{0}}' alanı için en az {{1}} harf gereklidir! Lütfen gerekli doldurmayı yapınız.",
   "warningAboutMissingLanguage": "Bu öğenin içerikleri bu dilde girilmemiş!",
   "warningAboutMissingLanguagesWithVariable": "Bu öğe bazı eksik diller içeriyor! Eksik diller şunlardır: '{{0}}'",
   "warningAboutFormFieldError": "Lütfen tüm alanları doğru doldurduğunuzdan emin olun!",

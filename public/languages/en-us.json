@@ -13,6 +13,7 @@
   "updateStatus": "Update Status",
   "fillCorrectlyWithName": "Please make sure you have entered the '{{0}}' correctly!",
   "inputIsRequiredWithName": "'{{0}}' is required, it cannot be empty!",
+  "inputMinLengthWithName": "'{{0}}' must be at least {{1}} characters! Please fill it in properly.",
   "warningAboutMissingLanguage": "This item has missing contents for this language!",
   "warningAboutMissingLanguagesWithVariable": "This item has some missing languages! The missing languages are: '{{0}}'",
   "warningAboutFormFieldError": "Please make sure you fill in all fields correctly!",

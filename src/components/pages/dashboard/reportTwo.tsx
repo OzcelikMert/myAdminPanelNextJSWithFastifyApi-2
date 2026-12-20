@@ -11,6 +11,12 @@ type IComponentProps = {
   setWorldMapSize: (size: IPageDashboardState['worldMapSize']) => void;
 };
 
+const worldMapSizeMap: Record<IPageDashboardState['worldMapSize'], number | 'responsive'> = {
+  lg: 'responsive',
+  xl: 640,
+  xxl: 1200,
+};
+
 const ComponentPageDashboardReportTwo = React.memo((props: IComponentProps) => {
   const t = useAppSelector(selectTranslation);
 
@@ -36,7 +42,7 @@ const ComponentPageDashboardReportTwo = React.memo((props: IComponentProps) => {
       </div>
       <div className="col-md-5 grid-margin stretch-card">
         <div className="card">
-          <div className="card-body overflow-auto">
+          <div className="card-body d-flex flex-column">
             <h4 className="card-title">
               {t('weeklyVisitorsStatistics')} ({t('worldMap')})
             </h4>
@@ -64,22 +70,28 @@ const ComponentPageDashboardReportTwo = React.memo((props: IComponentProps) => {
                 </button>
               </div>
             </div>
-            <div className="row overflow-auto">
-              <WorldMap
-                color="#b66dff"
-                borderColor="var(--theme-worldmap-stroke-bg)"
-                frameColor="red"
-                strokeOpacity={0.4}
-                backgroundColor="var(--theme-bg)"
-                value-suffix="people"
-                size={props.worldMapSize}
-                data={props.viewsWithStatistics.country.map((view) => ({
-                  country: (
-                    view._id || window.navigator.language.slice(3)
-                  ).toLowerCase() as ISOCode,
-                  value: view.total,
-                }))}
-              />
+            <div className="position-relative flex-grow-1" style={{ minHeight: '220px' }}>
+              <div
+                className={`position-absolute top-0 start-0 end-0 bottom-0 ${
+                  props.worldMapSize === 'lg' ? 'overflow-hidden' : 'overflow-auto'
+                }`}
+              >
+                <WorldMap
+                  color="#b66dff"
+                  borderColor="var(--theme-worldmap-stroke-bg)"
+                  frameColor="red"
+                  strokeOpacity={0.4}
+                  backgroundColor="var(--theme-bg)"
+                  value-suffix="people"
+                  size={worldMapSizeMap[props.worldMapSize]}
+                  data={props.viewsWithStatistics.country.map((view) => ({
+                    country: (
+                      view._id || window.navigator.language.slice(3)
+                    ).toLowerCase() as ISOCode,
+                    value: view.total,
+                  }))}
+                />
+              </div>
             </div>
           </div>
         </div>

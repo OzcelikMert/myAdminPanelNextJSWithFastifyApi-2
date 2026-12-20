@@ -15,6 +15,7 @@ export const panelLanguageKeys = [
   'updateStatus',
   'fillCorrectlyWithName',
   'inputIsRequiredWithName',
+  'inputMinLengthWithName',
   'warningAboutMissingLanguage',
   'warningAboutMissingLanguagesWithVariable',
   'googleAnalyticURL',

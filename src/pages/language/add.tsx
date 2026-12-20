@@ -237,6 +237,7 @@ export default function PageSettingLanguageAdd() {
   };
 
   const formValues = form.getValues();
+  const selectedImage = form.watch('image');
 
   return isPageLoading ? null : (
     <div className="page-post">
@@ -263,7 +264,7 @@ export default function PageSettingLanguageAdd() {
                   <ComponentThemeTab eventKey="general" title={t('general')}>
                     <ComponentPageLanguageAddTabGeneral
                       flags={state.flags}
-                      image={formValues.image}
+                      image={selectedImage}
                     />
                   </ComponentThemeTab>
                   <ComponentThemeTab eventKey="options" title={t('options')}>

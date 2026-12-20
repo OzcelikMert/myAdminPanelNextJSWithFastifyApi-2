@@ -165,17 +165,21 @@ const ComponentDataTable = React.memo(<T,>(props: IComponentProps<T>) => {
   };
 
   const getItemListForPage = () => {
-    return state.items.slice(
+    return state.showingItems.slice(
       listPagePerCountRef.current * listPageRef.current,
       (listPageRef.current + 1) * listPagePerCountRef.current
     );
   };
 
+  const isItemSelected = (list: T[], item: T) => {
+    return ArrayLibrary.indexOfKey(list, '', item) > -1;
+  };
+
   const checkAllSelected = () => {
     const items = getItemListForPage();
     return (
-      state.items.length > 0 &&
-      items.every((item) => state.selectedItems.includes(item))
+      items.length > 0 &&
+      items.every((item) => isItemSelected(state.selectedItems, item))
     );
   };
 
@@ -183,7 +187,7 @@ const ComponentDataTable = React.memo(<T,>(props: IComponentProps<T>) => {
     const items = getItemListForPage();
 
     let newSelectedItems = state.selectedItems.filter(
-      (selectedItem) => !items.includes(selectedItem)
+      (selectedItem) => !isItemSelected(items, selectedItem)
     );
 
     if (!checkAllSelected()) {
@@ -299,7 +303,7 @@ const ComponentDataTable = React.memo(<T,>(props: IComponentProps<T>) => {
   const getColumns = () => {
     let newColumns = cloneDeepWith(
       props.columns.filter(
-        (column) => typeof column.name !== 'undefined' || column.name !== null
+        (column) => typeof column.name !== 'undefined' && column.name !== null
       )
     );
 
@@ -338,7 +342,7 @@ const ComponentDataTable = React.memo(<T,>(props: IComponentProps<T>) => {
           cell: (row: any) => (
             <div>
               <ComponentInputCheckbox
-                checked={state.selectedItems.includes(row)}
+                checked={isItemSelected(state.selectedItems, row)}
                 onChange={(e) => onSelect(row)}
               />
             </div>
